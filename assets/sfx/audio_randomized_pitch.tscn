@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c6dq6ig5teqjy"]
+
+[ext_resource type="Script" uid="uid://b3vkog4cq3g4a" path="res://assets/sfx/audio_randomized_pitch.gd" id="1_lbhj4"]
+
+[node name="AudioRandomizedPitch" type="AudioStreamPlayer" unique_id=1723613770]
+bus = &"Sfx"
+script = ExtResource("1_lbhj4")

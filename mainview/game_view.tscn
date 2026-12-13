@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://drm4frgsgu0s0"]
+
+[ext_resource type="Script" uid="uid://ctsf54lxbalnk" path="res://mainview/game_view.gd" id="1_5yo42"]
+[ext_resource type="Shader" uid="uid://cjdsvmbsyfrhr" path="res://assets/shaders/glitchfail.gdshader" id="1_ae01n"]
+[ext_resource type="Texture2D" uid="uid://cfjvb8xb0knar" path="res://assets/art/circlelabel.png" id="2_5yo42"]
+[ext_resource type="Texture2D" uid="uid://biroej3yvsgqb" path="res://assets/art/gamewindow4xfilled.png" id="3_dcgub"]
+[ext_resource type="Texture2D" uid="uid://c361fakepd1ve" path="res://assets/art/gamewindow4xt.png" id="4_dcgub"]
+[ext_resource type="FontFile" uid="uid://be7vgq7qyb5fs" path="res://assets/fonts/Squirrel.ttf" id="6_dcgub"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_17ji0"]
+shader = ExtResource("1_ae01n")
+shader_parameter/shake_power = 0.03
+shader_parameter/shake_rate = 0.2
+shader_parameter/shake_speed = 5.0
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.01
+
+[sub_resource type="Shader" id="Shader_ae01n"]
+code = "/*
+	Link: https://godotshaders.com/shader/glitch-effect-shader-for-godot-engine-4/
+
+	Glitch Effect Shader by Yui Kinomoto @arlez80
+
+	MIT License
+*/
+
+shader_type canvas_item;
+
+// 振動の強さ
+uniform float shake_power = 0.03;
+// 振動率
+uniform float shake_rate : hint_range( 0.0, 1.0 ) = 0.2;
+// 振動速度
+uniform float shake_speed = 5.0;
+// 振動ブロックサイズ
+uniform float shake_block_size = 30.5;
+// 色の分離率
+uniform float shake_color_rate : hint_range( 0.0, 1.0 ) = 0.01;
+// スクリーン
+uniform sampler2D screen_texture : hint_screen_texture;
+
+float random( float seed )
+{
+	return fract( 543.2543 * sin( dot( vec2( seed, seed ), vec2( 3525.46, -54.3415 ) ) ) );
+}
+
+void fragment( )
+{
+	float enable_shift = float(
+		random( trunc( TIME * shake_speed ) )
+	<	shake_rate
+	);
+
+	vec2 fixed_uv = SCREEN_UV;
+	fixed_uv.x += (
+		random(
+			( trunc( SCREEN_UV.y * shake_block_size ) / shake_block_size )
+		+	TIME
+		) - 0.5
+	) * shake_power * enable_shift;
+
+	vec4 pixel_color = textureLod( screen_texture, fixed_uv, 0.0 );
+	pixel_color.r = mix(
+		pixel_color.r
+	,	textureLod( screen_texture, fixed_uv + vec2( shake_color_rate, 0.0 ), 0.0 ).r
+	,	enable_shift
+	);
+	pixel_color.b = mix(
+		pixel_color.b
+	,	textureLod( screen_texture, fixed_uv + vec2( -shake_color_rate, 0.0 ), 0.0 ).b
+	,	enable_shift
+	);
+	COLOR = pixel_color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dcgub"]
+resource_local_to_scene = true
+shader = SubResource("Shader_ae01n")
+shader_parameter/shake_power = 0.03
+shader_parameter/shake_rate = 0.0
+shader_parameter/shake_speed = 5.0
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.030000001425
+
+[sub_resource type="Animation" id="Animation_ae01n"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/shake_rate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_dcgub"]
+resource_name = "glitchout"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/shake_rate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.006666667, -0.16666667, 0, 0, 1, -0.023333337, 0, 0, 0, 0, -0.0033333327, 0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 0.04, 0.98, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b5mb8"]
+_data = {
+&"RESET": SubResource("Animation_ae01n"),
+&"glitchout": SubResource("Animation_dcgub")
+}
+
+[node name="RootGameView" type="Control" unique_id=390496167]
+material = SubResource("ShaderMaterial_17ji0")
+layout_mode = 3
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+mouse_filter = 1
+script = ExtResource("1_5yo42")
+
+[node name="ClipCrop" type="NinePatchRect" parent="." unique_id=727868921]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+mouse_filter = 1
+texture = ExtResource("3_dcgub")
+patch_margin_left = 88
+patch_margin_top = 56
+patch_margin_right = 128
+patch_margin_bottom = 32
+
+[node name="GameView" type="SubViewportContainer" parent="ClipCrop" unique_id=508082847]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="ClipCrop/GameView" unique_id=1487388171]
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(900, 675)
+render_target_update_mode = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1620342201]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+mouse_filter = 1
+texture = ExtResource("4_dcgub")
+patch_margin_left = 88
+patch_margin_top = 56
+patch_margin_right = 128
+patch_margin_bottom = 32
+
+[node name="Control" type="Control" parent="." unique_id=123094640]
+visible = false
+layout_mode = 1
+anchor_top = 0.911
+anchor_bottom = 0.979
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+offset_transform_enabled = true
+mouse_filter = 1
+
+[node name="Tutorial" type="Label" parent="Control" unique_id=1216582798]
+self_modulate = Color(0.5647059, 0.3764706, 0.7490196, 1)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -8.0
+offset_right = 104.0
+offset_bottom = 8.0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(18, 0)
+offset_transform_scale = Vector2(1.135, 1.135)
+offset_transform_rotation = 0.20245819
+mouse_filter = 1
+vertical_alignment = 1
+
+[node name="TutorialBG" type="NinePatchRect" parent="Control/Tutorial" unique_id=363680007]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+mouse_filter = 1
+texture = ExtResource("2_5yo42")
+
+[node name="Tutorial2" type="Label" parent="." unique_id=602562500]
+self_modulate = Color(0.75, 0.5, 1, 1)
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = 42.0
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(18, -18)
+offset_transform_rotation = 0.31939524
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("6_dcgub")
+theme_override_font_sizes/font_size = 32
+text = "wow"
+vertical_alignment = 1
+
+[node name="ColorRect" type="NinePatchRect" parent="Tutorial2" unique_id=21654993]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture = ExtResource("2_5yo42")
+region_rect = Rect2(8, 8, 48, 48)
+
+[node name="GlitchOverlay" type="ColorRect" parent="." unique_id=1352619593]
+z_index = 2
+material = SubResource("ShaderMaterial_dcgub")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="glitchmanager" type="AnimationPlayer" parent="GlitchOverlay" unique_id=800261833]
+libraries/ = SubResource("AnimationLibrary_b5mb8")

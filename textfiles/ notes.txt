@@ -1,0 +1,174 @@
+AAAAAHAHSHAHSHDIHIFOEOGEIARIAEREOSHEOGEAIEWRAGESJOGASHRIAOGSHHO
+
+CRANKED TO 11 (ALL CAPS IS NECCESSARY)
+PLUS BONUS CHALLENGE OF USING EVERY KEY ON THE KEYBOARD (LITERALLY OR FIGURATIVELY???? WHO KNOWS)
+GAMBLING????????????
+
+CHAOS CHAOS!!!!!!
+
+MANY MANY MICROGAMES / THINGS YOU NEED TO MANAGE
+LIKE FRICKBEARSSSSSS OR THAT ONE NIEL.FUN GAME THING
+MAINLY MARIOENTTES TIMER
+UMMM
+
+CORRESPOND TO KEYS
+
+AS YOU PROGRESS TO 11 MORE AND MORE OF THE KEYBOARD GETS USED
+
+POINTS / TIME SURVIVED UP TO 11 (NO, SAME TIME EVERY TIME, GOAL IS SURVIVAL)
+CLOSER YOU ARE TO END, FASTER / SLOWER TO NEXT STAGE (SAME TIME, NO CHANGE)
+LAST MINIGAME IS TAP LIKE YOU LIFE IS ON THE LINE!!!!!!!!!!!!!!!!!!! (ALSO ONLY ONE TO USE THE MOUSE)
+MULTITASKING (yES)
+SIMPLE PLATFORMER AS FIRST GAME (NO, ALL GAME ORDERS ARE RANDOMIZED EXCEPT FOR LAST)
+RANDOMIZED GAME ORDER (YES)
+LOSE POINTS FOR FAIL GAIN POINTS FOR WIN (SURVIAL, NOT POINTS)
+
+STRATEGY TO IGNORE GAME?? UNLIKELY WITH A LIMITED LIFE SYSTEM
+YES, LIMITED LIFE SYSTEM
+FIRST GAME IS MAXED OUT ON SCREEN, THEN SLOWLY GOES INTO A CORNER
+ALL AUDIO IS FIRST QUIET AND ECHOEY, AND GETS LOUDER AND MORE SIGNIFICANT
+MUSIC GETS MORE AND MORE CHAOTIC TO CRESCENDO AT 11 (SENT TO MAPLE)
+ALL GAMES GET FASTER OVER TIME (IN FACT, JUST CHANGE ENGINE SPEED? SHOULDN'T MESS WITH MUSIC RIGHT?)
+ENDLESS? (NO, CRENSCENDO PLUS I DON WANNA MAKE MORE THAN 11 GAMES)
+ONESHOT WORLDMACHINE TO TIE ALL GAMES TOGETHER FRUITIGER AERO OR SOMETHING
+11 IS GOLDEN WHAT IS THE SIGNIFICANCE OF THIS GLORIUS NUMBER
+
+MINIGAMES:
+	PLATFORMER - WASD (DONE)
+	NUMBERS (WHATS 4 + 5) TYPE IN NINE (DONE)
+	(DONE) BAKE A PIZZA, BETTER NOT BE BURNT OR COME OUT TOO EARLY!!! (steam comes out when it's done, starts to smoke, all pngs)
+	
+	CRANK / SLOT MACHINE (???)
+	(DONE) SIMPLE QUESTSIONS LIKE WHAT COLOR IS THE SKY (RED, GREEN, BLUE), - MINIMUM 3, DOWN, HMM NEXT QUESTION
+	JUMP ROPE LOL (space)
+	SOMETHING WHERE YOU HAVE TO HOLD A BUTTON (hold the rest of the buttons on the keyboard)
+	
+	(DONE) cowboys standoff: gun, but you can only shoot it after a standoff, most of the time it's nothing but then
+		DRAW and you have a very limited time window to react, randomized time minimum like 12 seconds
+	
+	LAST CLICKOFF - MOUSE (DONE)
+	
+	match color with letter (blue -> press b, turns grey the longer you take)
+	
+	Flappy Bird but no gravity, just up and down (DONE)
+	
+	lazy game where I just tell you to press the key that I didn't use elsewhere haha
+	
+	DON'T PRESS (you're not allowed to press anything for the duration of it...)
+		good idea, but not if it coincides with shootout... so let's fix that! (DONE, IM LAZY AH AH AH AH)
+
+KEYBOARD USED:
+	WAD (platformer)
+	(all the numbers) (numbers)
+	P (pizza)
+	S (shoot)
+	IK (flappy)
+	UJM (questions)
+	[blank] (they hunger...)
+	
+	RGBYO (colors) [red, green, blue, yellow, orange]
+	(Done) Space (jump rope)
+	Rest of keys (hold key game) [QEY  H  LZXCN ] [T] [FV]
+	
+	Mouse (click or die)
+
+RANDOM SOUND TO SIGNIFY NEW LEVEL (OR ARE THEY IN ORDER):
+	CHAOS CHAOS - JEVIL
+	
+
+SHADERS / SCREEN EFFECTS (JUICE!!):
+	PIXELIZATION + BAD AUDIO QUALITY
+	POSTERIZATION ??
+	PARTICLES ON WIN / LOSE
+	SCREENSHAKE
+	RANDOM GLITCHES
+	DVD SCREENSAVER
+	BREAKING NEWS (YOU PASSED A LEVEL / THERE IS VERY IMPORTANT NEWS HERE / WHOOPS THAT WAS AN ACCIDENT SORRY)
+
+
+okay, that was a lot,,  uhhhhh, 
+also, the amalgamate stuff is perfect for this, color schemes, multiple types of artstyles:
+	Artstyles:
+		stock images
+		pixel art
+		drawn (I'm talking mspaint here)
+		
+		vector art
+		drawnover images?? rotoscoping again?
+		3d blender things
+		
+		kenney / asset packs?
+		triangulated abraham lincoln
+
+what counts as the keyboard? that's kinda relative to the keyboard, not everyone will have the same keys
+	but using all letters and all numbers as a minimum, ya'know?
+
+usually using Actions is best and that's what I've always used, but for once I think it's easier to just go directly 
+	and make the inputs the literal keys
+
+split the screen into 12 equal segments! 3 x 4, all boxes (11 games, 1 timer)
+timer blows up when you win because there aren't 12 games lol
+
+
+Tutorial pop-up for the platformer (W,A,D) (all games should have the keys you need to press visible)
+Global red glow warning for you need to pay attention to this NOW (no... that would make it too easy no?)
+	Perhaps it could be used for failure instead?
+
+Speed the timer faster when you do something successfully? too many signals, no
+
+AHHHHHH YESSSSS SOUNDS AND AUDIO AREN't DISTORTED BY TIMESCALE THIS IS PERFECT
+
+game is called ChaOS (Chaos Operating System)
+Fail screen as windows :( boot screen?
+Lower bar with irl time, date, battery, sound (match windows bar)
+
+this game is like Twister but with your fingers
+
+Purging Anomalies (the inital timer is actually an anti-virus, and the windows that pop up are trying to stop it?)
+
+1/10 chance for a minigame to say "potato" then potato jumpscare you (I could include this on the game_view muhahahaha)
+
+shoulda done this earlier but failing a minigame puts it out of commision for the rest of the game
+
+todo:
+	still hard, but at a point where I think I can beat it with enough tries (and focus)
+	
+	AUDIO:
+		Whole Game: 
+		Platformer: 
+		Pizza: 
+		Flappy Bird: 
+		Pill game: 
+		??? Hold button: 
+		RGBYO: 
+		Quiz (voice clips plz!): 
+		Math: 
+		they hunger:
+		Shoot:
+		Click:
+		
+		# make all audio on lose_hp distort?? would be cool
+		
+	Cover Art
+	
+	Endless (timer speeds up much faster) [pause, 321 timer release]
+	
+	clockbreak animation
+	tumbleweed standoff
+	Lower Windows OS Bar (fun idea but would result in me either having to repath every node in root
+		or re-root entirely and put first root in a windowpane... not fun)
+	Purging Anomalies ... 5/11 animate ellipses
+	
+	Shader for sine waved letter text (or figure out how Dialogic does it, probably goes to each invidual letter in code sinewaved and so on...)
+
+"this game is unhinged"
+	- me, two days before the deadline
+
+Bugs:
+	Color Game makes you fail twice on losing (I don't know or care how to fix right now, unfortunately)
+
+doned:
+	pizza's not ready yet bro
+	Kenney creature in terrible Dungeon with happy little jumps for potato game (I made it a chicken)
+little guy that tells you on loss that the games are randomized in order, and that it's supposed to be a little hard
+	i believ in u C=

@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://duj6aglqpcoak"]
+
+[ext_resource type="Script" uid="uid://dhen6kgp654u8" path="res://minigames/antigravburd/pipe_gap.gd" id="1_k4m5o"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_o4040"]
+height = 30.0
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kig3"]
+albedo_color = Color(0.18, 1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o4040"]
+material = SubResource("StandardMaterial3D_6kig3")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 30.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2es6r"]
+albedo_color = Color(0.09, 0.5, 0.5, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_o4040"]
+material = SubResource("StandardMaterial3D_2es6r")
+
+[sub_resource type="Animation" id="Animation_k4m5o"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_oivoe"]
+resource_name = "doodoodoodedoo"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0.16666667, 0.665, -0.06666668, -0.11111113, 0.03333333, 0.055555552, 1, -0.10000001, -0.10000001, 0.06666666, 0.06666666, 1.015, -0.033333343, 0, 0.033333324, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.40000004, 0.6, 0.8000001, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0.16666667, 1.5, -0.06666668, -0.11111113, 0.03333333, 0.055555552, 1, -0.10000001, -0.10000001, 0.06666666, 0.06666666, 0.8, -0.033333343, 0, 0.033333324, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.40000004, 0.6, 0.8000001, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0.16666667, 0.665, -0.06666668, -0.11111113, 0.03333333, 0.055555552, 1, -0.10000001, -0.10000001, 0.06666666, 0.06666666, 1.015, -0.033333343, 0, 0.033333324, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.40000004, 0.6, 0.8000001, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lroog"]
+_data = {
+&"RESET": SubResource("Animation_k4m5o"),
+&"doodoodoodedoo": SubResource("Animation_oivoe")
+}
+
+[node name="PipeGap" type="Node3D" unique_id=756655919]
+script = ExtResource("1_k4m5o")
+
+[node name="Pipe" type="Area3D" parent="." unique_id=1605112214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe" unique_id=1146459113]
+shape = SubResource("CylinderShape3D_o4040")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pipe" unique_id=483770476]
+mesh = SubResource("CylinderMesh_o4040")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Pipe" unique_id=1977905749]
+transform = Transform3D(1.23, 0, 0, 0, 1.23, 0, 0, 0, 1.23, 0, 15.08176, 0)
+mesh = SubResource("TorusMesh_o4040")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Pipe" unique_id=316244372]
+transform = Transform3D(1.23, 0, 0, 0, 1.23, 0, 0, 0, 1.23, 0, -15.290607, 0)
+mesh = SubResource("TorusMesh_o4040")
+
+[node name="Pipe2" type="Area3D" parent="." unique_id=549358755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe2" unique_id=826509920]
+shape = SubResource("CylinderShape3D_o4040")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pipe2" unique_id=1514039855]
+mesh = SubResource("CylinderMesh_o4040")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Pipe2" unique_id=1843121691]
+transform = Transform3D(1.23, 0, 0, 0, 1.23, 0, 0, 0, 1.23, 0, 15.08176, 0)
+mesh = SubResource("TorusMesh_o4040")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Pipe2" unique_id=560920437]
+transform = Transform3D(1.23, 0, 0, 0, 1.23, 0, 0, 0, 1.23, 0, -15.290607, 0)
+mesh = SubResource("TorusMesh_o4040")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=1239187048]
+aabb = AABB(-2.3015199, -1, -1, 4.6030397, 2, 2)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=389840500]
+libraries/ = SubResource("AnimationLibrary_lroog")
+autoplay = &"doodoodoodedoo"
+
+[connection signal="body_entered" from="Pipe" to="." method="_on_pipe_body_entered"]
+[connection signal="body_entered" from="Pipe2" to="." method="_on_pipe_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

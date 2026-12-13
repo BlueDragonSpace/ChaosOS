@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://cyff5tvtsb55o"]
+
+[ext_resource type="Script" uid="uid://b0w5013hebew6" path="res://minigames/platformer/player.gd" id="1_d0i0f"]
+[ext_resource type="Script" uid="uid://duk3jfce1q4k4" path="res://minigames/platformer/platformer_game.gd" id="1_ebcf1"]
+[ext_resource type="Script" uid="uid://17fw3fvjmd8r" path="res://minigames/platformer/platform_holder.gd" id="2_0wi1b"]
+[ext_resource type="Texture2D" uid="uid://dibsetanhh05d" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirl1.png" id="3_0eyqi"]
+[ext_resource type="Texture2D" uid="uid://g78uuwkkdcnd" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirl2.png" id="4_kgre1"]
+[ext_resource type="Texture2D" uid="uid://bck1wbjpselvp" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirl3.png" id="5_jtttc"]
+[ext_resource type="Texture2D" uid="uid://bedg5ugdxyqk8" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirl4.png" id="6_8acwu"]
+[ext_resource type="Texture2D" uid="uid://g1onm0ir46ya" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirl5.png" id="7_ilhu5"]
+[ext_resource type="Texture2D" uid="uid://bp7yq02j02daj" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirl6.png" id="8_jpfv4"]
+[ext_resource type="Texture2D" uid="uid://big4v6x4gex1w" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirl7.png" id="9_bk1no"]
+[ext_resource type="Texture2D" uid="uid://bfntormdijdpv" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirl8.png" id="10_ehlp4"]
+[ext_resource type="Texture2D" uid="uid://bimlafvjg8iy4" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirljump5.png" id="11_k1u2g"]
+[ext_resource type="Texture2D" uid="uid://dmpgmm7lqj48o" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirljump6.png" id="12_qsegg"]
+[ext_resource type="Texture2D" uid="uid://cbox37x6pajcx" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirljump7.png" id="13_h1i8a"]
+[ext_resource type="Texture2D" uid="uid://lissfawo34qv" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirljump8.png" id="14_rr54y"]
+[ext_resource type="Texture2D" uid="uid://fh886xya445o" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirljump9.png" id="15_mdxnt"]
+[ext_resource type="Texture2D" uid="uid://dt34makeipnfl" path="res://minigames/platformer/maplecatgurls/worldsmallestcatgirljump10.png" id="16_vmrl6"]
+[ext_resource type="Texture2D" uid="uid://bailkckjj6fpd" path="res://minigames/platformer/cloudstart.png" id="18_jtttc"]
+[ext_resource type="Texture2D" uid="uid://b8f2cl00r6sxc" path="res://minigames/platformer/badcloud.png" id="19_8acwu"]
+[ext_resource type="Texture2D" uid="uid://djbxxm5kktn4h" path="res://minigames/platformer/cloudsupdown.png" id="20_ilhu5"]
+[ext_resource type="PackedScene" uid="uid://c6dq6ig5teqjy" path="res://assets/sfx/audio_randomized_pitch.tscn" id="21_ilhu5"]
+[ext_resource type="AudioStream" uid="uid://d2xtfmqh6h284" path="res://assets/sfx/thxmaple/jump1.ogg" id="22_jpfv4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o4040"]
+radius = 8.0
+height = 32.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o4040"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0eyqi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kgre1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jtttc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8acwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ilhu5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jpfv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_bk1no")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ehlp4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_k1u2g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qsegg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_h1i8a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_rr54y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_mdxnt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_vmrl6")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebcf1"]
+size = Vector2(160, 48)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_whk2h"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a56dw"]
+normal = Vector2(-1, 0)
+
+[node name="PlatformerGame" type="Node2D" unique_id=525298654]
+script = ExtResource("1_ebcf1")
+
+[node name="Node" type="Node" parent="." unique_id=1279088675]
+
+[node name="Control" type="Control" parent="Node" unique_id=1764924373]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 250.0
+offset_bottom = 250.0
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1448493549]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Node2D" unique_id=1178055925]
+position = Vector2(0, -64)
+script = ExtResource("1_d0i0f")
+DEACCEL = 0.6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/CharacterBody2D" unique_id=629397314]
+shape = SubResource("CapsuleShape2D_o4040")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/CharacterBody2D" unique_id=1173928317]
+position = Vector2(0, 1.9999999)
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_o4040")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="PlatformHolder" type="Node2D" parent="Node2D" unique_id=1981355633]
+position = Vector2(0, -48)
+script = ExtResource("2_0wi1b")
+fall_speed = 12.0
+
+[node name="Floor" type="AnimatableBody2D" parent="Node2D" unique_id=706711059]
+position = Vector2(0, -48)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Floor" unique_id=875889422]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_ebcf1")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="Node2D/Floor" unique_id=1774526156]
+position = Vector2(0, -16)
+rect = Rect2(-10, -8, 20, 18)
+
+[node name="Icon3" type="Sprite2D" parent="Node2D/Floor" unique_id=1997838954]
+texture_repeat = 2
+position = Vector2(0, 18)
+texture = ExtResource("18_jtttc")
+region_rect = Rect2(0, -168, 128, 296)
+
+[node name="Killzone" type="Area2D" parent="Node2D" unique_id=1548948431]
+position = Vector2(0, 40)
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Killzone" unique_id=1746064657]
+shape = SubResource("WorldBoundaryShape2D_whk2h")
+
+[node name="Icon3" type="Sprite2D" parent="Node2D/Killzone" unique_id=253557283]
+position = Vector2(0, 16)
+texture = ExtResource("19_8acwu")
+
+[node name="Wall" type="StaticBody2D" parent="Node2D" unique_id=1951498433]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall" unique_id=664669988]
+position = Vector2(80, 0)
+shape = SubResource("WorldBoundaryShape2D_a56dw")
+
+[node name="Wall2" type="StaticBody2D" parent="Node2D" unique_id=1342315714]
+position = Vector2(-80, 0)
+rotation = -3.1415925
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Wall2" unique_id=243285251]
+shape = SubResource("WorldBoundaryShape2D_a56dw")
+
+[node name="CloudWalls" type="Sprite2D" parent="Node2D" unique_id=705201422]
+texture_repeat = 2
+position = Vector2(104, -9130.144)
+scale = Vector2(1, 1.1421857)
+texture = ExtResource("20_ilhu5")
+region_enabled = true
+region_rect = Rect2(24, -3256, 72, 20000)
+
+[node name="CloudWalls2" type="Sprite2D" parent="Node2D" unique_id=590672731]
+texture_repeat = 2
+position = Vector2(-104, -8642.144)
+texture = ExtResource("20_ilhu5")
+region_enabled = true
+region_rect = Rect2(24, -3256, 72, 20000)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2103936832]
+limit_left = -80
+limit_top = -160
+limit_right = 80
+limit_bottom = 0
+
+[node name="NewPlatformTimer" type="Timer" parent="." unique_id=1442125826]
+wait_time = 5.5
+autostart = true
+
+[node name="Jump" parent="." unique_id=1723613770 instance=ExtResource("21_ilhu5")]
+stream = ExtResource("22_jpfv4")
+
+[connection signal="screen_exited" from="Node2D/Floor/VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="Node2D/Killzone" to="." method="_on_killzone_body_entered"]
+[connection signal="timeout" from="NewPlatformTimer" to="Node2D/PlatformHolder" method="_on_new_platform_timer_timeout"]

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://v14jt5n3p5k8"]
+
+[ext_resource type="Script" uid="uid://cuatbcb1bshtv" path="res://minigames/platformer/platform.gd" id="1_gn3cd"]
+[ext_resource type="Texture2D" uid="uid://ck4utecj61ktt" path="res://minigames/platformer/maplecatgurls/catgirlplatform1.png" id="2_n14al"]
+[ext_resource type="Texture2D" uid="uid://cswekug242joy" path="res://minigames/platformer/maplecatgurls/catgirlplatform2.png" id="3_xy5uh"]
+[ext_resource type="Texture2D" uid="uid://bdonvg2et62eg" path="res://minigames/platformer/maplecatgurls/catgirlplatform3.png" id="4_08erv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o4040"]
+size = Vector2(48, 16)
+
+[node name="Platform" type="StaticBody2D" unique_id=1455790584]
+collision_mask = 0
+script = ExtResource("1_gn3cd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1715753884]
+shape = SubResource("RectangleShape2D_o4040")
+one_way_collision = true
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=475157562]
+rect = Rect2(-10, -8, 20, 16)
+
+[node name="Arts" type="Node2D" parent="." unique_id=2050752394]
+scale = Vector2(1.75, 1.75)
+
+[node name="Catgirlplatform1" type="Sprite2D" parent="Arts" unique_id=686298361]
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("2_n14al")
+
+[node name="Catgirlplatform2" type="Sprite2D" parent="Arts" unique_id=111509218]
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("3_xy5uh")
+
+[node name="Catgirlplatform3" type="Sprite2D" parent="Arts" unique_id=1969815317]
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("4_08erv")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

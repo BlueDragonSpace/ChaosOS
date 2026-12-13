@@ -1,0 +1,1195 @@
+[gd_scene format=3 uid="uid://bc0ktky6n05lq"]
+
+[ext_resource type="Script" uid="uid://dg1rkn6eadmwv" path="res://mainview/root.gd" id="1_pyidc"]
+[ext_resource type="Shader" uid="uid://bakgjyuqj66yd" path="res://assets/shaders/shatter.gdshader" id="3_bhjye"]
+[ext_resource type="Texture2D" uid="uid://cq60jdf040q1s" path="res://assets/art/antivirus4x.png" id="3_sso4a"]
+[ext_resource type="Texture2D" uid="uid://dx325mfxtibp2" path="res://assets/art/screencrack4.png" id="4_7lxp7"]
+[ext_resource type="Texture2D" uid="uid://cl3ym1d4u141v" path="res://assets/art/icon.svg" id="4_28aoi"]
+[ext_resource type="Texture2D" uid="uid://3diadvmylg7t" path="res://assets/art/antivirustextbg.png" id="4_y5efk"]
+[ext_resource type="Texture2D" uid="uid://yd35c4vb3y3q" path="res://assets/art/screencrack3.png" id="5_2tlpu"]
+[ext_resource type="Texture2D" uid="uid://cofg6jpcli6ci" path="res://assets/art/antivirusdivider.png" id="5_543i5"]
+[ext_resource type="Texture2D" uid="uid://c1275g6npcl8w" path="res://assets/art/clockbehind.png" id="6_70ums"]
+[ext_resource type="Texture2D" uid="uid://c1u6gs0lw06nw" path="res://assets/art/antivirusdivider2.png" id="6_n68yt"]
+[ext_resource type="Texture2D" uid="uid://drkp3pxco1v6a" path="res://assets/art/screencrack2.png" id="6_q47kb"]
+[ext_resource type="Texture2D" uid="uid://d0yomuoe6ewrr" path="res://assets/art/screencrack1.png" id="7_nl3v1"]
+[ext_resource type="Texture2D" uid="uid://bmortqjjc5b5k" path="res://assets/art/clockoutside.png" id="7_xhi5r"]
+[ext_resource type="Texture2D" uid="uid://5xodiq7wjr8c" path="res://assets/art/screencrack0.png" id="8_1wydg"]
+[ext_resource type="Texture2D" uid="uid://ccvmllj5oq1yx" path="res://assets/art/clockprogress.png" id="8_x0b5f"]
+[ext_resource type="Shader" uid="uid://dudxoae3p00u7" path="res://assets/shaders/sineshaker.gdshader" id="9_2tlpu"]
+[ext_resource type="Shader" uid="uid://cjdsvmbsyfrhr" path="res://assets/shaders/glitchfail.gdshader" id="10_70ums"]
+[ext_resource type="Texture2D" uid="uid://bug72n4v0db0m" path="res://assets/art/failThumb.png" id="10_q47kb"]
+[ext_resource type="AudioStream" uid="uid://qoqxjlgwwn7s" path="res://assets/music/thxmaple/1_layer_meow.ogg" id="19_hci3l"]
+[ext_resource type="AudioStream" uid="uid://bo83mgu4yus7d" path="res://assets/music/thxmaple/2_layer_meow.ogg" id="20_ecolx"]
+[ext_resource type="AudioStream" uid="uid://b4ilhafunxjln" path="res://assets/music/thxmaple/3_layer_meow.ogg" id="21_sxvrs"]
+[ext_resource type="AudioStream" uid="uid://c3ltma1yvmabq" path="res://assets/music/thxmaple/4_layer_meow.ogg" id="22_20s6c"]
+[ext_resource type="AudioStream" uid="uid://brnfyoea6lvx1" path="res://assets/music/thxmaple/5_layer_meow.ogg" id="23_wis5h"]
+[ext_resource type="AudioStream" uid="uid://cfgbwdgmn0rwa" path="res://assets/music/thxmaple/6_layer_meow.ogg" id="24_brct1"]
+[ext_resource type="AudioStream" uid="uid://caqfw77ebya1q" path="res://assets/music/thxmaple/7_layer_meow.ogg" id="25_hb3ow"]
+[ext_resource type="AudioStream" uid="uid://bpaewvps7dbb8" path="res://assets/music/thxmaple/8_layer_meow.ogg" id="26_mxrw0"]
+[ext_resource type="AudioStream" uid="uid://c57nkrk3bbapu" path="res://assets/music/thxmaple/9_layer_meow.ogg" id="27_pkvra"]
+[ext_resource type="AudioStream" uid="uid://8p7q8b22xi7v" path="res://assets/music/thxmaple/10_layer_meow.ogg" id="28_sntos"]
+[ext_resource type="AudioStream" uid="uid://phmrijvyfwb7" path="res://assets/music/thxmaple/11_layer_meow.ogg" id="29_bw3vy"]
+[ext_resource type="PackedScene" uid="uid://c6dq6ig5teqjy" path="res://assets/sfx/audio_randomized_pitch.tscn" id="30_20s6c"]
+[ext_resource type="AudioStream" uid="uid://bmpmu224fxpvy" path="res://assets/sfx/thxmaple/win2.ogg" id="31_wis5h"]
+[ext_resource type="AudioStream" uid="uid://coemgkv356rfo" path="res://assets/sfx/clvr + glass.wav" id="32_brct1"]
+
+[sub_resource type="Gradient" id="Gradient_20s6c"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.35164836, 0.71428573)
+colors = PackedColorArray(0.14901961, 0, 0.13725491, 1, 0.24705882, 0.07058824, 0.3019608, 1, 0.23137255, 0.015686275, 0.3019608, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wis5h"]
+frequency = 0.0166
+offset = Vector3(0, 0, 288.08)
+fractal_type = 0
+domain_warp_type = 2
+metadata/_preview_in_3d_space_ = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o4040"]
+noise = SubResource("FastNoiseLite_wis5h")
+color_ramp = SubResource("Gradient_20s6c")
+in_3d_space = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_70ums"]
+shader = ExtResource("10_70ums")
+shader_parameter/shake_power = 0.03
+shader_parameter/shake_rate = 0.0
+shader_parameter/shake_speed = 5.0
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xhi5r"]
+shader = ExtResource("3_bhjye")
+shader_parameter/fall_progress = 0.0
+shader_parameter/pieces_x = 5
+shader_parameter/pieces_y = 3
+shader_parameter/gravity = 1.15
+shader_parameter/scatter = 0.22
+shader_parameter/rotation_amount = 1.0
+shader_parameter/point_jitter = 0.34
+shader_parameter/delay_variation = 0.28
+shader_parameter/exit_margin = 1.0
+shader_parameter/edge_thickness = 0.01
+shader_parameter/edge_brightness = 0.0
+shader_parameter/alpha_fade_start = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o4040"]
+shader = ExtResource("3_bhjye")
+shader_parameter/fall_progress = 0.0
+shader_parameter/pieces_x = 11
+shader_parameter/pieces_y = 8
+shader_parameter/gravity = 1.15
+shader_parameter/scatter = 0.22
+shader_parameter/rotation_amount = 1.774000084265
+shader_parameter/point_jitter = 0.34
+shader_parameter/delay_variation = 0.28
+shader_parameter/exit_margin = 0.706000033535
+shader_parameter/edge_thickness = 0.01
+shader_parameter/edge_brightness = 0.35
+shader_parameter/alpha_fade_start = 1.0
+
+[sub_resource type="Animation" id="Animation_a76v1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shaders/GlassShatter:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shaders/GlassShatter:material:shader_parameter/fall_progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainGrid:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Screencrack:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LoseScreen:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LoseScreen/Vbox/Label:material:shader_parameter/amplitude")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.929, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("WinScreen:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Shaders/WinBright:color:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_q47kb"]
+resource_name = "clockbreak"
+length = 10.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WinScreen:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.16666667, -0.16666667, 0, 0),
+"times": PackedFloat32Array(4, 6.4667)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shaders/WinBright:color:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.16166668, -0.16666667, 0, 0, 1, -0.09333333, 0, 0, 0, 0, -0.07166668, 0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 2.08, 3.2, 3.92)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainGrid:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 0, -0.061666667, 0.16666667, 0, 0),
+"times": PackedFloat32Array(2.26, 3)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Screencrack:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 0, -0.19666666, 0.16666666, 0, 0),
+"times": PackedFloat32Array(0, 2.36)
+}
+
+[sub_resource type="Animation" id="Animation_hci3l"]
+resource_name = "game_reset"
+length = 2.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LoseScreen:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.165, -0.16666667, 0, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.9666667)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoseScreen/Vbox/Label:material:shader_parameter/amplitude")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.005, -0.16000001, 0.15183334, 0, 0, 0.929, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.9666667)
+}
+
+[sub_resource type="Animation" id="Animation_bhjye"]
+resource_name = "shatterscreen"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shaders/GlassShatter:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shaders/GlassShatter:material:shader_parameter/fall_progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.16666667, -0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainGrid:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 0, -0.25, 0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 1.5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Screencrack:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 0, -0.050000004, 0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LoseScreen:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.165, -0.16666667, 0, 0),
+"times": PackedFloat32Array(2.01, 3)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LoseScreen/Vbox/Label:material:shader_parameter/amplitude")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0.929, -0.25, 0, 0.25, 0, 0.005, -0.16000001, 0.15183334, 0, 0),
+"times": PackedFloat32Array(2.04, 3)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a76v1"]
+_data = {
+&"RESET": SubResource("Animation_a76v1"),
+&"clockbreak": SubResource("Animation_q47kb"),
+&"game_reset": SubResource("Animation_hci3l"),
+&"shatterscreen": SubResource("Animation_bhjye")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_whk2h"]
+shader = ExtResource("9_2tlpu")
+shader_parameter/period_width = 0.2490000118275
+shader_parameter/amplitude = 0.929
+shader_parameter/shake_speed = 0.166000007885
+shader_parameter/pixel = true
+shader_parameter/y_axis = true
+shader_parameter/tangent = false
+
+[node name="Root" type="Control" unique_id=636388760 groups=["Root"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_pyidc")
+bg_speed = Vector3(7, 20, 1)
+level_time = 20.0
+
+[node name="whydidIaddthis" type="Node" parent="." unique_id=1185920948]
+
+[node name="becauseitwasfunny" type="Node" parent="." unique_id=1487284456]
+
+[node name="LevelTimer" type="Timer" parent="." unique_id=1112826123]
+wait_time = 30.0
+
+[node name="WorldMachineBg" type="TextureRect" parent="." unique_id=177141465]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -584.0
+offset_top = -280.0
+offset_right = 824.0
+offset_bottom = 402.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_o4040")
+
+[node name="GridRef" type="GridContainer" parent="." unique_id=1221992532]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 4
+
+[node name="TextureRect" type="TextureRect" parent="GridRef" unique_id=893696857]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="GridRef" unique_id=1149091332]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="GridRef" unique_id=910884011]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect4" type="TextureRect" parent="GridRef" unique_id=1311083123]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect5" type="TextureRect" parent="GridRef" unique_id=1033086616]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect6" type="TextureRect" parent="GridRef" unique_id=521825536]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect7" type="TextureRect" parent="GridRef" unique_id=270123307]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect8" type="TextureRect" parent="GridRef" unique_id=1892970205]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect9" type="TextureRect" parent="GridRef" unique_id=1162920263]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect10" type="TextureRect" parent="GridRef" unique_id=863015434]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect11" type="TextureRect" parent="GridRef" unique_id=1624221886]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="TextureRect12" type="TextureRect" parent="GridRef" unique_id=1341150071]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_28aoi")
+stretch_mode = 5
+
+[node name="MainGrid" type="VBoxContainer" parent="." unique_id=1937750534]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainGrid" unique_id=1462016922]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MainGrid/HBoxContainer" unique_id=84102347]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="MainGrid/HBoxContainer/SubViewportContainer" unique_id=1572370544]
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(1000, 742)
+render_target_update_mode = 4
+
+[node name="MainClock" type="Control" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport" unique_id=1203260731]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock" unique_id=626383594]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ClockVisual" type="TextureProgressBar" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/VBoxContainer" unique_id=1738629727]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+value = 45.0
+fill_mode = 4
+nine_patch_stretch = true
+texture_progress = ExtResource("4_28aoi")
+
+[node name="LevelVisual" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/VBoxContainer/ClockVisual" unique_id=242292282]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_rotation = 0.6161012
+mouse_filter = 1
+theme_override_font_sizes/font_size = 128
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+maximum_font_size = 512
+metadata/_edit_use_anchors_ = true
+
+[node name="TimeLabels" type="HBoxContainer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/VBoxContainer" unique_id=1966853406]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="Min" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/VBoxContainer/TimeLabels" unique_id=310630499]
+layout_mode = 2
+text = "00"
+
+[node name="Colon" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/VBoxContainer/TimeLabels" unique_id=728738420]
+layout_mode = 2
+text = ":"
+
+[node name="Sec" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/VBoxContainer/TimeLabels" unique_id=291626161]
+layout_mode = 2
+text = "00"
+
+[node name="Colon2" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/VBoxContainer/TimeLabels" unique_id=769898602]
+layout_mode = 2
+text = ":"
+
+[node name="Millisec" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/VBoxContainer/TimeLabels" unique_id=2068278701]
+layout_mode = 2
+text = "00"
+
+[node name="TestTimeLable" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/VBoxContainer" unique_id=246820986]
+visible = false
+layout_mode = 2
+mouse_filter = 1
+horizontal_alignment = 1
+
+[node name="MainClockV2" type="Control" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock" unique_id=341627605]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2" unique_id=773870229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_sso4a")
+region_rect = Rect2(0, 0, 512, 512)
+patch_margin_left = 24
+patch_margin_top = 160
+patch_margin_right = 192
+patch_margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect" unique_id=901085532]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSeparator" type="HSeparator" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer" unique_id=119053159]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.91
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer" unique_id=415724190]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 15.52
+
+[node name="VSeparator" type="VSeparator" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer" unique_id=463764522]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.82
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer" unique_id=2034380843]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 11.41
+alignment = 1
+
+[node name="TextureRect" type="NinePatchRect" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1505801622]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.59
+texture = ExtResource("4_y5efk")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 10
+patch_margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect" unique_id=1937252662]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect/HBoxContainer" unique_id=549111134]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 5
+size_flags_stretch_ratio = 6.06
+text = "Purging Anomalies"
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 300
+
+[node name="Ellipses" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect/HBoxContainer" unique_id=1042620520]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 5
+text = "..."
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="TextureRect2" type="TextureRect" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1101779933]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.18
+texture = ExtResource("5_543i5")
+stretch_mode = 5
+
+[node name="TextureRect3" type="NinePatchRect" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=179656576]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.15
+texture = ExtResource("4_y5efk")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 10
+patch_margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect3" unique_id=1465979923]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TimerVisual" type="TextureProgressBar" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect3/HBoxContainer" unique_id=593469119]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+fill_mode = 4
+radial_initial_angle = 125.5
+nine_patch_stretch = true
+texture_under = ExtResource("6_70ums")
+texture_over = ExtResource("7_xhi5r")
+texture_progress = ExtResource("8_x0b5f")
+
+[node name="Number" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect3/HBoxContainer/TimerVisual" unique_id=1132109449]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.2
+anchor_right = 0.8
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_rotation = 0.2617994
+text = "11"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 300
+
+[node name="TextureRect4" type="TextureRect" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1536336398]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.18
+texture = ExtResource("6_n68yt")
+expand_mode = 1
+
+[node name="TextureRect5" type="NinePatchRect" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1698377043]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.87
+texture = ExtResource("4_y5efk")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 10
+patch_margin_bottom = 12
+
+[node name="HBoxContainer" type="VBoxContainer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect5" unique_id=852422894]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect5/HBoxContainer" unique_id=422989495]
+layout_mode = 2
+text = "Important Looking Numbers:"
+horizontal_alignment = 1
+vertical_alignment = 2
+resize_font_to_fit = true
+
+[node name="RandomNumber" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect5/HBoxContainer" unique_id=1436714593]
+layout_mode = 2
+size_flags_vertical = 7
+text = "hello im number"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 5
+
+[node name="ChangeRandomNumber" type="Timer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect5/HBoxContainer/RandomNumber" unique_id=1399138003]
+wait_time = 5.0
+autostart = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect5/HBoxContainer" unique_id=1547758936]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+
+[node name="Label3" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect5/HBoxContainer/HBoxContainer" unique_id=904604248]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 5
+text = "60."
+horizontal_alignment = 2
+resize_font_to_fit = true
+minimum_font_size = 5
+
+[node name="DecimalsTime" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect5/HBoxContainer/HBoxContainer" unique_id=778386647]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 7
+resize_font_to_fit = true
+minimum_font_size = 5
+
+[node name="Inputs" type="Label" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect5/HBoxContainer" unique_id=333281355]
+layout_mode = 2
+size_flags_vertical = 7
+text = "Important Looking Numbers:"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 5
+
+[node name="VSeparator2" type="VSeparator" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer" unique_id=305059392]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 5.11
+
+[node name="HSeparator2" type="HSeparator" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer" unique_id=383423126]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.82
+
+[node name="FractureClock" type="ColorRect" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock" unique_id=618134262]
+material = SubResource("ShaderMaterial_70ums")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GlassClock" type="ColorRect" parent="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/FractureClock" unique_id=1921386857]
+material = SubResource("ShaderMaterial_xhi5r")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MainGrid" unique_id=420988977]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MainGrid" unique_id=282521313]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="Shaders" type="Control" parent="." unique_id=1275395407]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="GlassShatter" type="ColorRect" parent="Shaders" unique_id=192688688]
+visible = false
+top_level = true
+z_index = 29
+material = SubResource("ShaderMaterial_o4040")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="WinBright" type="ColorRect" parent="Shaders" unique_id=356548230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(1, 0.968, 0.36, 0)
+
+[node name="Screencrack" type="Control" parent="." unique_id=678495945]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="Screencrack" unique_id=1543078588]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_7lxp7")
+
+[node name="TextureRect2" type="TextureRect" parent="Screencrack" unique_id=1151260390]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_2tlpu")
+
+[node name="TextureRect3" type="TextureRect" parent="Screencrack" unique_id=1764695412]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_q47kb")
+
+[node name="TextureRect4" type="TextureRect" parent="Screencrack" unique_id=473232237]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_nl3v1")
+
+[node name="TextureRect5" type="TextureRect" parent="Screencrack" unique_id=155969857]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_1wydg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1060925870]
+libraries/ = SubResource("AnimationLibrary_a76v1")
+
+[node name="WinScreen" type="HBoxContainer" parent="." unique_id=614361462]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="VSeparator" type="VSeparator" parent="WinScreen" unique_id=1194437239]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Vbox" type="VBoxContainer" parent="WinScreen" unique_id=1596331600]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="WinScreen/Vbox" unique_id=710112146]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="WinScreen/Vbox" unique_id=552796215]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 64
+text = "a winner is you"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="WinScreen/Vbox" unique_id=161764097]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(0.34, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+text = "hope you enjoyed and found some sense of accomplishment :) (or were at least enterained if you used cheats, no judgement there)
+
+I was gonna put like the Windows bootscreen here or something but ah well
+
+thanks for playing!!!!!!!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="WinScreen/Vbox" unique_id=402031498]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="WinScreen/Vbox" unique_id=1626968318]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(0.34, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 16
+text = "wawa"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="EndlessButton" type="Button" parent="WinScreen/Vbox" unique_id=2000974777]
+visible = false
+layout_mode = 2
+text = "Endless??? (unimplemented)"
+
+[node name="HSeparator2" type="HSeparator" parent="WinScreen/Vbox" unique_id=2143018586]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VSeparator2" type="VSeparator" parent="WinScreen" unique_id=1188680007]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LoseScreen" type="HBoxContainer" parent="." unique_id=626618119]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="VSeparator" type="VSeparator" parent="LoseScreen" unique_id=1870303284]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Vbox" type="VBoxContainer" parent="LoseScreen" unique_id=1972571815]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="LoseScreen/Vbox" unique_id=1412089105]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="LoseScreen/Vbox" unique_id=805189469]
+modulate = Color(0.55, 0, 0, 1)
+self_modulate = Color(1, 0, 0, 1)
+material = SubResource("ShaderMaterial_whk2h")
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 64
+text = "you losed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="LoseScreen/Vbox" unique_id=1021232350]
+modulate = Color(0.55, 0, 0, 1)
+self_modulate = Color(1, 0, 0, 1)
+material = SubResource("ShaderMaterial_whk2h")
+custom_minimum_size = Vector2(0.34, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+text = "the game is supposed to be a little hard, srrryyy :P
+
+luckily, the order of minigames and mechanics within them are randomized
+
+mebbe you'll see a better outcome?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="LoseScreen/Vbox" unique_id=1768474050]
+layout_mode = 2
+texture = ExtResource("10_q47kb")
+
+[node name="Label3" type="Label" parent="LoseScreen/Vbox" unique_id=1225016131]
+modulate = Color(0.55, 0, 0, 1)
+self_modulate = Color(1, 0, 0, 1)
+material = SubResource("ShaderMaterial_whk2h")
+custom_minimum_size = Vector2(0.34, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 16
+text = "i believ in u"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="tryAgainButton" type="Button" parent="LoseScreen/Vbox" unique_id=1238883638]
+layout_mode = 2
+text = "fineee, i'll play it again..."
+
+[node name="HSeparator2" type="HSeparator" parent="LoseScreen/Vbox" unique_id=1891487355]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VSeparator2" type="VSeparator" parent="LoseScreen" unique_id=509349455]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Music" type="Node" parent="." unique_id=1394612249]
+
+[node name="1LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=1679575483]
+stream = ExtResource("19_hci3l")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="2LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=2131517188]
+stream = ExtResource("20_ecolx")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="3LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=2130069323]
+stream = ExtResource("21_sxvrs")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="4LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=1532848808]
+stream = ExtResource("22_20s6c")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="5LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=702398165]
+stream = ExtResource("23_wis5h")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="6LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=905723891]
+stream = ExtResource("24_brct1")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="7LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=487070760]
+stream = ExtResource("25_hb3ow")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="8LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=975795911]
+stream = ExtResource("26_mxrw0")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="9LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=1007162673]
+stream = ExtResource("27_pkvra")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="10LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=563145523]
+stream = ExtResource("28_sntos")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="11LayerMeow" type="AudioStreamPlayer" parent="Music" unique_id=529375046]
+stream = ExtResource("29_bw3vy")
+volume_db = -80.0
+autoplay = true
+bus = &"Musics"
+playback_type = 1
+parameters/looping = true
+
+[node name="Sfx" type="Node" parent="." unique_id=2107651103]
+
+[node name="NewGame" parent="Sfx" unique_id=1723613770 instance=ExtResource("30_20s6c")]
+stream = ExtResource("31_wis5h")
+volume_db = 5.073
+pitch_scale = 2.01
+
+[node name="Glass1" parent="Sfx" unique_id=1283448281 instance=ExtResource("30_20s6c")]
+stream = ExtResource("32_brct1")
+volume_db = 0.32
+
+[connection signal="timeout" from="LevelTimer" to="." method="_on_level_timer_timeout"]
+[connection signal="timeout" from="MainGrid/HBoxContainer/SubViewportContainer/SubViewport/MainClock/MainClockV2/NinePatchRect/VBoxContainer/HBoxContainer/VBoxContainer/TextureRect5/HBoxContainer/RandomNumber/ChangeRandomNumber" to="." method="_on_change_random_number_timeout"]
+[connection signal="pressed" from="LoseScreen/Vbox/tryAgainButton" to="." method="_on_try_again_button_pressed"]

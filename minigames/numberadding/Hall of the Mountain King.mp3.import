@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b8deb7nqkmhcn"
+path="res://.godot/imported/Hall of the Mountain King.mp3-f5de17cab1f6affd78272e8a70f50291.mp3str"
+
+[deps]
+
+source_file="res://minigames/numberadding/Hall of the Mountain King.mp3"
+dest_files=["res://.godot/imported/Hall of the Mountain King.mp3-f5de17cab1f6affd78272e8a70f50291.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

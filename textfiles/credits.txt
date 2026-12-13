@@ -1,0 +1,27 @@
+CREDITSSSS:
+	
+	Catragon (code, most art)
+	MapleTheFoxx (music, sfx, playtesting, art for platformer minigame)
+	
+	Glass Shatter Shader by miwls:
+		https://godotshaders.com/shader/glass-broken-falling-v2/
+	There's other shaders but I think they're under MIT or Creative Commons or something
+	
+	ASCII Art Converter:
+		(Hella useful website btw, like not kidding the tools here are kinda insane)
+		https://www.asciiart.eu/image-to-ascii
+	
+	Yes that one image on the quiz game *is* MatPat traced.
+	
+	Thank you for the Chicken, Kenney.nl:
+		https://kenney.nl/assets/food-kit
+		https://kenney.nl/assets/modular-dungeon-kit
+	
+	In Shootout, the desert, business man, and his hat and gun are all stock images
+	The DRAW sound effect was taken from Mario Party 10
+		https://www.youtube.com/watch?v=r3GyGqiC_WQ
+	
+	
+	This game was made in the Godot Game Engine.
+
+<3

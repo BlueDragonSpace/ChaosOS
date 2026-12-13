@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://cjsmjmkp8fti4"]
+
+[ext_resource type="Script" uid="uid://meg1vf38nli2" path="res://minigames/jumprope/jump_rope.gd" id="1_f23db"]
+[ext_resource type="PackedScene" uid="uid://dft68686yvceq" path="res://minigames/jumprope/turkey.glb" id="2_lnrvg"]
+[ext_resource type="PackedScene" uid="uid://np6rgphte643" path="res://minigames/jumprope/uhhhhhToTheDungeon/room-small.glb" id="3_21tdl"]
+[ext_resource type="PackedScene" uid="uid://c6dq6ig5teqjy" path="res://assets/sfx/audio_randomized_pitch.tscn" id="4_ka1xd"]
+[ext_resource type="AudioStream" uid="uid://dyyw33rgkba1t" path="res://assets/sfx/thxmaple/alarm2.ogg" id="5_20ak5"]
+[ext_resource type="AudioStream" uid="uid://brst62f2d741f" path="res://assets/sfx/chicken/chickenn.ogg" id="6_6xecy"]
+[ext_resource type="AudioStream" uid="uid://de6u7c5uvlvjn" path="res://assets/sfx/chicken/chickenm1.ogg" id="7_dum63"]
+[ext_resource type="AudioStream" uid="uid://c5emc1e35wuc6" path="res://assets/sfx/chicken/chickeNN-001.ogg" id="8_ovahm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f23db"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_lnrvg"]
+sky_material = SubResource("ProceduralSkyMaterial_f23db")
+
+[sub_resource type="Environment" id="Environment_21tdl"]
+background_mode = 2
+sky = SubResource("Sky_lnrvg")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ar4u"]
+size = Vector3(0.7784424, 0.3548584, 0.60302734)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_o4040"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f23db"]
+size = Vector3(100, 0.01, 100)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_o4040"]
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ae01n"]
+size = Vector3(100, 0.02, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o4040"]
+size = Vector3(61.94252, 9.375488, 1)
+
+[node name="JumpRope" type="Node3D" unique_id=1536210632]
+script = ExtResource("1_f23db")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=428354851]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=456738841]
+environment = SubResource("Environment_21tdl")
+
+[node name="Wait" type="Timer" parent="." unique_id=2037677348]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="NeedToJump" type="Timer" parent="." unique_id=447989114]
+wait_time = 12.0
+one_shot = true
+
+[node name="Offset" type="Node3D" parent="." unique_id=247409280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1000, 0, 1000)
+
+[node name="Camera3D" type="Camera3D" parent="Offset" unique_id=948656646]
+transform = Transform3D(0.71143657, -0.53356135, 0.45735145, 0, 0.65080214, 0.7592474, -0.7027503, -0.54015636, 0.46300447, 4.6445313, 8.578659, 4.4040527)
+fov = 35.0
+
+[node name="Potato" type="RigidBody3D" parent="Offset" unique_id=694705114]
+transform = Transform3D(0.63822114, 0.30062395, -0.7087305, -0.7424486, 0.48379272, -0.46337324, 0.20357741, 0.8219306, 0.53196454, 0, 3.102539, 0)
+collision_layer = 2
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Offset/Potato" unique_id=364706408]
+transform = Transform3D(1, 1.7881393e-07, -5.811453e-07, -1.4901161e-08, 1, 1.7881393e-07, -7.450581e-09, 2.9802322e-08, 1, 0.031188965, 0.18652344, 0.0037841797)
+shape = SubResource("BoxShape3D_7ar4u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Offset/Potato" unique_id=131244309]
+visible = false
+mesh = SubResource("CapsuleMesh_o4040")
+
+[node name="turkey2" parent="Offset/Potato" unique_id=658717416 instance=ExtResource("2_lnrvg")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1.0000001, 0, 0, 0)
+
+[node name="Floor" type="StaticBody3D" parent="Offset" unique_id=2009596876]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Offset/Floor" unique_id=1333850840]
+shape = SubResource("BoxShape3D_f23db")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Offset/Floor" unique_id=671835487]
+visible = false
+mesh = SubResource("PlaneMesh_o4040")
+
+[node name="room-small2" parent="Offset/Floor" unique_id=1050364636 instance=ExtResource("3_21tdl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="CanJumpArea" type="Area3D" parent="Offset" unique_id=1576677688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Offset/CanJumpArea" unique_id=1449159562]
+shape = SubResource("BoxShape3D_ae01n")
+debug_color = Color(0.8182857, 0.40513214, 0, 0.41960785)
+
+[node name="InvisibleBarrier" type="Node3D" parent="Offset" unique_id=641562872]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Offset/InvisibleBarrier" unique_id=629316816]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Offset/InvisibleBarrier/StaticBody3D" unique_id=1534273897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -3)
+shape = SubResource("BoxShape3D_o4040")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Offset/InvisibleBarrier" unique_id=647817857]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Offset/InvisibleBarrier/StaticBody3D2" unique_id=742193904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -3)
+shape = SubResource("BoxShape3D_o4040")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="Offset/InvisibleBarrier" unique_id=453134287]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Offset/InvisibleBarrier/StaticBody3D3" unique_id=1779436108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -3)
+shape = SubResource("BoxShape3D_o4040")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="Offset/InvisibleBarrier" unique_id=1420498251]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Offset/InvisibleBarrier/StaticBody3D4" unique_id=280733159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -3)
+shape = SubResource("BoxShape3D_o4040")
+
+[node name="UI" type="Control" parent="." unique_id=2120429815]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Labels" type="VBoxContainer" parent="UI" unique_id=746498842]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="JumpsNeededVisual" type="Label" parent="UI/Labels" unique_id=1291390573]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 128
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Jumps" type="Label" parent="UI/Labels" unique_id=372837088]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Jumps"
+
+[node name="NeedAttention" parent="." unique_id=1723613770 instance=ExtResource("4_ka1xd")]
+stream = ExtResource("5_20ak5")
+volume_db = 14.0
+pitch_scale = 2.0
+
+[node name="ChickenJump" parent="." unique_id=837326579 instance=ExtResource("4_ka1xd")]
+stream = ExtResource("6_6xecy")
+
+[node name="ChickenJump2" parent="." unique_id=653839474 instance=ExtResource("4_ka1xd")]
+stream = ExtResource("7_dum63")
+volume_db = 12.049
+
+[node name="ChickenJumpscare" parent="." unique_id=362362352 instance=ExtResource("4_ka1xd")]
+stream = ExtResource("8_ovahm")
+
+[connection signal="timeout" from="Wait" to="." method="_on_wait_timeout"]
+[connection signal="timeout" from="NeedToJump" to="." method="_on_need_to_jump_timeout"]

@@ -1,0 +1,28 @@
+ARTS:
+	Main Timer:
+		The actual clock in the background
+		When it hits 11 it becomes on fire, the rest is just a regualar font
+	Math Game:
+		Basically just another timer
+	Platformer:
+		Player:
+			Jump, Move (can add more advanced stuff like fall or something but limited tiime)
+		Platforms
+		The Ground
+		Walls?
+		Clouds so I can block what isn't part of the game since the camera is weird (don't worry about it)
+	Pizza Game:
+		Pizza in oven
+		Pizza is done in oven and there's grey steam coming out
+		Pizza is beginning to burn in the oven and black smoke coming out
+		Pizza is burnt and you failed :(
+	
+	If you have any ideas for another minigame and do the art for it I'll have no choice put to put it in lol
+	
+	
+	DVD Screensaver (make it white, I can change the color with code)
+	
+	Cracking the screen in 5 different parts (personally I think I'm gonna do this myself in GIMP, I have a really specific idea in mind for this, do this last of all things)
+	
+	Lastly but most importantly:
+		draw yourself! for the credits part hehe

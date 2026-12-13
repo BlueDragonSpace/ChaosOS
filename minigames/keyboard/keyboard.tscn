@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://brnv51215r2mi"]
+
+[ext_resource type="Script" uid="uid://bvbcuobwvq8xr" path="res://minigames/keyboard/keyboard.gd" id="1_hcml1"]
+[ext_resource type="PackedScene" uid="uid://c6dq6ig5teqjy" path="res://assets/sfx/audio_randomized_pitch.tscn" id="2_wooxx"]
+[ext_resource type="AudioStream" uid="uid://d181vc57t5020" path="res://assets/sfx/thxmaple/alarm1.ogg" id="3_uci20"]
+[ext_resource type="AudioStream" uid="uid://c7v6eeg65kphc" path="res://assets/sfx/thxmaple/gun.ogg" id="4_57iij"]
+
+[node name="Keyboard" type="Control" unique_id=989243363]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hcml1")
+
+[node name="KeyToPress" type="Label" parent="." unique_id=984330600]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 128
+text = ":("
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=509716343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1402181924]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BottomText" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=486960504]
+modulate = Color(0.7490196, 0.3764706, 0.6509804, 1)
+custom_minimum_size = Vector2(0.035, 0)
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 16
+text = "ajdfjadfjasjdfja blah blah blah"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/VBoxContainer" unique_id=1338438244]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.06
+
+[node name="WarningToHoldSoon" type="Timer" parent="." unique_id=2074532441]
+wait_time = 8.0
+one_shot = true
+autostart = true
+
+[node name="Hold" type="Timer" parent="." unique_id=1395412236]
+wait_time = 5.0
+one_shot = true
+
+[node name="Release" type="Timer" parent="." unique_id=2036899372]
+wait_time = 24.0
+one_shot = true
+
+[node name="PrepareToHoldSound" parent="." unique_id=1723613770 instance=ExtResource("2_wooxx")]
+stream = ExtResource("3_uci20")
+volume_db = 21.463
+
+[node name="ReleaseSound" parent="." unique_id=642623832 instance=ExtResource("2_wooxx")]
+stream = ExtResource("4_57iij")
+volume_db = 5.073
+
+[connection signal="timeout" from="WarningToHoldSoon" to="." method="_on_warning_to_hold_soon_timeout"]
+[connection signal="timeout" from="Hold" to="." method="_on_hold_timeout"]
+[connection signal="timeout" from="Release" to="." method="_on_release_timeout"]

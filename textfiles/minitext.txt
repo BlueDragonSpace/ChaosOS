@@ -1,0 +1,12 @@
+KEYBOARD USED:
+	WAD (platformer)
+	(all the numbers) (numbers)
+	P (pizza)
+	S (shoot)
+	IK (flappy)
+	RFV (questions)
+	[blank] (they hunger...)
+	
+	RGBYO (colors) [red, blue, yellow, orange]
+	(Done) Space (jump rope)
+	Rest of keys (hold key game) [QEYU HJ LZXCNM] [T]

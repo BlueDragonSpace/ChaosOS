@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bnu5ejoyybh5g"]
+
+[ext_resource type="Script" uid="uid://b2bb2bm3fy28o" path="res://minigames/numberadding/number_adding.gd" id="1_16pvy"]
+[ext_resource type="Texture2D" uid="uid://cxi667kr4k51t" path="res://minigames/numberadding/timerback.png" id="2_u7hey"]
+[ext_resource type="Texture2D" uid="uid://cah2i6u3c2en6" path="res://minigames/numberadding/checkmark.png" id="3_24o6t"]
+[ext_resource type="Texture2D" uid="uid://pgyts467jyjs" path="res://minigames/numberadding/timerfront.png" id="3_ngrl6"]
+[ext_resource type="Texture2D" uid="uid://c5fg5rlkhhfj8" path="res://minigames/numberadding/timermiddle.png" id="4_l8bgj"]
+[ext_resource type="Texture2D" uid="uid://dibs62amdks8r" path="res://minigames/numberadding/notcheckmark.png" id="4_u7hey"]
+[ext_resource type="PackedScene" uid="uid://c6dq6ig5teqjy" path="res://assets/sfx/audio_randomized_pitch.tscn" id="7_l8bgj"]
+[ext_resource type="AudioStream" uid="uid://cgpsg7gwsq3kt" path="res://assets/sfx/win3.ogg" id="8_5oxao"]
+
+[node name="NumberAdding" type="Control" unique_id=19236341]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_16pvy")
+
+[node name="FailTimerVisual" type="TextureProgressBar" parent="." unique_id=1116124274]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 36.0
+fill_mode = 4
+radial_center_offset = Vector2(0.365, 25.915)
+nine_patch_stretch = true
+texture_under = ExtResource("2_u7hey")
+texture_over = ExtResource("3_ngrl6")
+texture_progress = ExtResource("4_l8bgj")
+
+[node name="FailTimer" type="Timer" parent="FailTimerVisual" unique_id=1193214970]
+wait_time = 22.0
+one_shot = true
+autostart = true
+
+[node name="Checkmark" type="TextureRect" parent="." unique_id=555022360]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_24o6t")
+stretch_mode = 5
+
+[node name="NotCheckmark" type="TextureRect" parent="." unique_id=2104232751]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_u7hey")
+stretch_mode = 5
+
+[node name="CheckmarkVisibleTimer" type="Timer" parent="." unique_id=646061091]
+wait_time = 0.5
+one_shot = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2050009273]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -238.0
+offset_top = -32.0
+offset_right = 238.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Number1" type="Label" parent="HBoxContainer" unique_id=1730721104]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "what"
+
+[node name="Sign" type="Label" parent="HBoxContainer" unique_id=1302607056]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = " i"
+
+[node name="Number2" type="Label" parent="HBoxContainer" unique_id=544938670]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = " broke"
+
+[node name="Win" parent="." unique_id=1723613770 instance=ExtResource("7_l8bgj")]
+stream = ExtResource("8_5oxao")
+volume_db = 4.439
+
+[connection signal="timeout" from="FailTimerVisual/FailTimer" to="." method="_on_fail_timer_timeout"]
+[connection signal="timeout" from="CheckmarkVisibleTimer" to="." method="_on_checkmark_visible_timer_timeout"]

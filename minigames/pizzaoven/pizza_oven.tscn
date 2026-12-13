@@ -1,0 +1,271 @@
+[gd_scene format=3 uid="uid://dolbx65fpqd2u"]
+
+[ext_resource type="Script" uid="uid://1d336sth6pj6" path="res://minigames/pizzaoven/pizza_oven.gd" id="1_07bxh"]
+[ext_resource type="Texture2D" uid="uid://cl4xnpaydktpd" path="res://minigames/pizzaoven/pizzaOven1.png" id="2_5uyce"]
+[ext_resource type="Shader" uid="uid://dudxoae3p00u7" path="res://assets/shaders/sineshaker.gdshader" id="3_hiyb6"]
+[ext_resource type="Texture2D" uid="uid://b3xoe2j5bou5a" path="res://minigames/pizzaoven/pizzaOven2.png" id="3_n4s8s"]
+[ext_resource type="Texture2D" uid="uid://0daohd6hwd6s" path="res://minigames/pizzaoven/pizzaOven3.png" id="4_1dnyv"]
+[ext_resource type="Texture2D" uid="uid://oy076uq1bd4h" path="res://minigames/pizzaoven/spaghettisteam.png" id="4_lih47"]
+[ext_resource type="Texture2D" uid="uid://54j2isjma80w" path="res://minigames/pizzaoven/cactussmoke.png" id="5_hiyb6"]
+[ext_resource type="Texture2D" uid="uid://c5x8s7sssdgxm" path="res://assets/art/yaypizza0.png" id="6_1dnyv"]
+[ext_resource type="Texture2D" uid="uid://cebi3bfkiqfyn" path="res://assets/art/yaypizza1.png" id="7_60htg"]
+[ext_resource type="Texture2D" uid="uid://btn2xk3gbgrvb" path="res://assets/art/yaypizza2.png" id="8_ik0bi"]
+[ext_resource type="Texture2D" uid="uid://bsn80xxe6dg50" path="res://assets/art/burntpizza.png" id="9_jfjym"]
+[ext_resource type="Texture2D" uid="uid://dnv1r33sdfos3" path="res://minigames/pizzaoven/pepperOni.png" id="10_lih47"]
+[ext_resource type="PackedScene" uid="uid://c6dq6ig5teqjy" path="res://assets/sfx/audio_randomized_pitch.tscn" id="13_ik0bi"]
+[ext_resource type="AudioStream" uid="uid://100fqgaxs227" path="res://assets/sfx/thxmaple/dingtimer.ogg" id="14_jfjym"]
+[ext_resource type="AudioStream" uid="uid://ihtj286u2qku" path="res://assets/sfx/Children Yay _ Sound Effect.ogg" id="15_cg4js"]
+[ext_resource type="AudioStream" uid="uid://d1esc8iiv5ldg" path="res://assets/sfx/dingtimerfaster.ogg" id="15_jfjym"]
+[ext_resource type="AudioStream" uid="uid://b5txl1ixh47rf" path="res://assets/sfx/thxmaple/bird-001.ogg" id="16_6oxj0"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_17ji0"]
+frames = 3
+frame_0/texture = ExtResource("2_5uyce")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("3_n4s8s")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("4_1dnyv")
+frame_2/duration = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_whk2h"]
+shader = ExtResource("3_hiyb6")
+shader_parameter/period_width = 0.362000017195
+shader_parameter/amplitude = 0.10000000475
+shader_parameter/shake_speed = 0.118000005605
+shader_parameter/pixel = true
+shader_parameter/y_axis = true
+shader_parameter/tangent = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o4040"]
+shader = ExtResource("3_hiyb6")
+shader_parameter/period_width = 8.3050003944875
+shader_parameter/amplitude = 0.022000001045
+shader_parameter/shake_speed = 0.0190000009025
+shader_parameter/pixel = true
+shader_parameter/y_axis = true
+shader_parameter/tangent = false
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_whk2h"]
+frames = 3
+frame_0/texture = ExtResource("6_1dnyv")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("7_60htg")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("8_ik0bi")
+frame_2/duration = 0.1
+
+[sub_resource type="Gradient" id="Gradient_o4040"]
+offsets = PackedFloat32Array(0, 0.70454544, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Animation" id="Animation_lih47"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_hiyb6"]
+resource_name = "flash_pizza"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.43333337, 0.6333334, 0.8333334, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5uyce"]
+_data = {
+&"RESET": SubResource("Animation_lih47"),
+&"flash_pizza": SubResource("Animation_hiyb6")
+}
+
+[node name="PizzaOven" type="Control" unique_id=1800856516]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_07bxh")
+
+[node name="bg" type="TextureRect" parent="." unique_id=128735013]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_17ji0")
+
+[node name="Steam" type="TextureRect" parent="." unique_id=1635253548]
+visible = false
+material = SubResource("ShaderMaterial_whk2h")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.5
+offset_top = -117.0
+offset_right = 130.5
+offset_bottom = 117.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lih47")
+
+[node name="Smoke" type="TextureRect" parent="." unique_id=1489011598]
+visible = false
+material = SubResource("ShaderMaterial_o4040")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -169.5
+offset_top = -117.0
+offset_right = 169.5
+offset_bottom = 117.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_hiyb6")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="YAYPIZZA" type="TextureRect" parent="." unique_id=192143673]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_whk2h")
+expand_mode = 2
+
+[node name="Burntpizza" type="TextureRect" parent="." unique_id=822278498]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.283
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.25
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("9_jfjym")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="ItsPizzaTime" type="Timer" parent="." unique_id=1083230063]
+wait_time = 7.0
+one_shot = true
+autostart = true
+
+[node name="SustainPizzaVisible" type="Timer" parent="." unique_id=892578023]
+one_shot = true
+
+[node name="TimerDebug" type="Label" parent="." unique_id=1216435774]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 32
+text = "99"
+
+[node name="Label" type="Label" parent="." unique_id=975087657]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = 42.0
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(18, 0)
+offset_transform_rotation = 0.31939524
+text = "wow"
+vertical_alignment = 1
+
+[node name="ColorRect" type="NinePatchRect" parent="Label" unique_id=1005947704]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_1dnyv")
+
+[node name="Center" type="Control" parent="." unique_id=375816847]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OfflinePizzaParticles" type="CPUParticles2D" parent="Center" unique_id=2131385874]
+emitting = false
+amount = 12
+texture = ExtResource("10_lih47")
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -2)
+spread = 180.0
+initial_velocity_min = 147.09
+initial_velocity_max = 609.47
+angular_velocity_min = 279.4
+angular_velocity_max = 515.82
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_o4040")
+
+[node name="NotReady" type="Label" parent="." unique_id=856042509]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Pizza's not ready yet!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="NotReady" unique_id=1654521632]
+libraries/ = SubResource("AnimationLibrary_5uyce")
+
+[node name="PizzaReadyDing" parent="." unique_id=1723613770 instance=ExtResource("13_ik0bi")]
+stream = ExtResource("14_jfjym")
+
+[node name="PizzaReadyDingFaster" parent="." unique_id=537699388 instance=ExtResource("13_ik0bi")]
+stream = ExtResource("15_jfjym")
+
+[node name="PizzaYayyy" parent="." unique_id=1921762328 instance=ExtResource("13_ik0bi")]
+stream = ExtResource("15_cg4js")
+
+[node name="PizzaNotReady" parent="." unique_id=1251350508 instance=ExtResource("13_ik0bi")]
+stream = ExtResource("16_6oxj0")
+
+[connection signal="timeout" from="ItsPizzaTime" to="." method="_on_its_pizza_time_timeout"]
+[connection signal="timeout" from="SustainPizzaVisible" to="." method="_on_sustain_pizza_visible_timeout"]

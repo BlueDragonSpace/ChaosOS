@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://b5y1cvlhw68us"]
+
+[ext_resource type="Script" uid="uid://tevp5ujbsv8p" path="res://minigames/clickordie/click_or_die.gd" id="1_5ynwk"]
+[ext_resource type="FontFile" uid="uid://cb5k5velyc15k" path="res://assets/fonts/Monaco.ttf" id="1_jshhb"]
+[ext_resource type="PackedScene" uid="uid://c6dq6ig5teqjy" path="res://assets/sfx/audio_randomized_pitch.tscn" id="3_mom1s"]
+[ext_resource type="AudioStream" uid="uid://kmsiau0uacbm" path="res://assets/sfx/thxmaple/click1.ogg" id="4_gs4ie"]
+[ext_resource type="AudioStream" uid="uid://1ssqdqp2ioc4" path="res://assets/sfx/thxmaple/click2.ogg" id="5_nc53p"]
+
+[node name="ClickOrDie" type="Control" unique_id=443595676]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+mouse_default_cursor_shape = 14
+script = ExtResource("1_5ynwk")
+
+[node name="Cookies" type="Control" parent="." unique_id=55857421]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Cookies" unique_id=706289259]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_constants/line_spacing = -1
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("1_jshhb")
+theme_override_font_sizes/font_size = 4
+text = "                                                                                                    
+                                                                                                    
+                                                                                                    
+                                           #######**  ##                                            
+                                      #*#########################                                   
+                               ######################################                               
+                            ################*###########################*                           
+                         #######################*##**#########################                      
+                      ###################%#*************#*##*#****#############*                    
+                   ###########*###%%#*##%#**************######**#*###############*                  
+                  ##############*###%%#%%%%%####******###****+*******#*####***#####*                
+                *###########**#*****#%%%%##%####%%%%%##*+##*#********##**#****#######               
+              ####*###****####********#%%%%%%####%%%#****+###*#******#********#########             
+            #########*#*#**####********#%%%%%%%%%%%%%#****###******************#########            
+           ############*#####**+*******#**#%%%%%%%%%#*++***+##******************#########           
+          ########*##*##*####******************#*****++++****#*#********************#######         
+         *%#####***########*#******#*****+************+++*******#*#***********##***#########        
+         #######**#########***************##*********++++++++***#####***************########        
+        ###########************+++********+#%#*****++++++++++++****%##*****#*******#*########       
+       ##############***********+***+*#*+*#%%%%%#++++++++=+++++**##%%%#**#####%#****####%%%#%*      
+      ########*##**##************++*###%%%%%%%%#%#+=======++++****##*#*#######%%****#*#########     
+      #############**********+++*++#%%#%%#%%#%#%%%#*====+=++++++++**#%########%%#**##*##########    
+     ##%##########********++***+++*%%%######%#%%%%%%*=====+++=++++*####*##**##%%#***#%##########    
+    #############********++++++++*%%%%############%%%#*+======+++++#%#######%%%%%*****##########    
+    #%###########*******+**++++++*%%%%%####%%%%%%%%%%##====++=++=++*%%%%%%%%%%%%%#***###*#######*   
+    ###########*********++++++++*%%%%%%##%%%%%%%%%%%%%#+==+++++++**+%%%%%%###%%%########*########   
+    ###########******+++++++++++#%%%%%%##%%%%%%%%%%%%%*+++++++++*+++**+++++++*******+**#*#########  
+    ##%%%#*#%%%%#*##*+++*+++++++*%%%%%%%%%%%%%%%%%%#*+=++++*%#+++*##++++++++++++*******###########  
+    ######***#**###*****#+++++++++*%%%%%%%%%%%%%%#+====++++*+==++##++++++++++++*++*********#######  
+    ##########*#*****+++*+++=+==+=+++*%%%%%%%%%*=========++=++++=*++++++++++++***+***###***#######  
+    ############*********++++=++===+++++**###*++=======+=======+++++++++++************############  
+    #%##########******#****+++=======+++++++++++++=====++====+++++++++++++****#***###**#########%#  
+    *###########*#***#++++*++++++==+=+=++=++=+=+++++========+++++++*+=++++**%#%%#*###############   
+     #%##########*******+*+++++++++++++**+**++++++======+=====+++**++++++**###%%*##############%#   
+     ###########*********+++++++###*++=+++**++++++++++++++==+++=++#*+*#######%%%#*##*########%%%    
+     #########************+++++#%%####*++++***+++++++++++++=+++++++*%##*##%%%%%%*****##*#####%%#    
+     #########****************#%%%%%%%#*++*#****+++++*++++++++++++#%%%%%%%%%#**%*****##########     
+      %#########*******#******#%%%%#+++++++#%%**+++**+***********#%%%%%%%#***####%#*##########%     
+       ######******************#%#++++*#######*++*****##*********##*****###**##******#########      
+        #####*#*******************+*#####%########***#%#######**#*******##**#********#######%       
+        #########*#*********###%%%%%%%%%%%%%%%%%##**#%%######%%#*********##****#############        
+          %%###%#########*##%%%%%%%%%%%%%%%%%%@#****%%%%#########*********#*############%%%%        
+           %%%%%%#########*#%%%%%%%%%%@%%%%%%%#*****%%%%%%%%%#%##************##########%%%          
+            %%#######%#%###**##%%%%%%#***#%%%#******%%%%%%%%%%%%%#*************######%%%#           
+              #%%#######################**##%*******%%%%%%%%%%%%%#***********########%%%            
+                %#%##################****####********#%%@%%%%%%##*******############%%%             
+                 %%%%%#############***######*#*##***********#%#*******#########%%#%%%               
+                   %%##############***####*##########*###***#%#******##########%%%%                 
+                      %%%%##########################****#****##**#*######%%%##%%%                   
+                        %%%%#################################%############%%%%%                     
+                           %%###########################################%%%%                        
+                              %%%%%%###%##########################%#%%%%%                           
+                                  %%%%%%%%%#%%###%######%%#%%%%%%#%%%                               
+                                         %%%%%%%%%%%%%%%%%%%%%                                      
+                                                                                                    
+                                                                                                    
+                                                                                                    "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClickOrDie3TheSequel" type="Label" parent="." unique_id=618791519]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -14.5
+offset_right = 64.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("1_jshhb")
+theme_override_font_sizes/font_size = 6
+text = "  ____ _ _      _                   ____ ___ _____ _ 
+ / ___| (_) ___| | __   ___  _ __  |  _ \\_ _| ____| |
+| |   | | |/ __| |/ /  / _ \\| '__| | | | | ||  _| | |
+| |___| | | (__|   <  | (_) | |    | |_| | || |___|_|
+ \\____|_|_|\\___|_|\\_\\  \\___/|_|    |____/___|_____(_)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="ClickOrDie3TheSequel" unique_id=920182383]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RepeatLoseHP" type="Timer" parent="." unique_id=1952753454]
+one_shot = true
+
+[node name="CookieSmaller" type="Timer" parent="." unique_id=168232087]
+wait_time = 0.4
+autostart = true
+
+[node name="Unshake" type="Timer" parent="." unique_id=695494821]
+wait_time = 0.1
+one_shot = true
+
+[node name="Click1" parent="." unique_id=1723613770 instance=ExtResource("3_mom1s")]
+stream = ExtResource("4_gs4ie")
+volume_db = 3.805
+
+[node name="Click2" parent="." unique_id=921633058 instance=ExtResource("3_mom1s")]
+stream = ExtResource("5_nc53p")
+volume_db = 3.805
+
+[connection signal="timeout" from="RepeatLoseHP" to="." method="_on_repeat_lose_hp_timeout"]
+[connection signal="timeout" from="CookieSmaller" to="." method="_on_cookie_smaller_timeout"]
+[connection signal="timeout" from="Unshake" to="." method="_on_unshake_timeout"]

@@ -1,0 +1,576 @@
+[gd_scene format=3 uid="uid://bgcx2m85paw2m"]
+
+[ext_resource type="Script" uid="uid://l0hp7vk832ql" path="res://minigames/nodumbquestions/no_dumb_questions.gd" id="1_ur5q2"]
+[ext_resource type="Texture2D" uid="uid://cl3ym1d4u141v" path="res://assets/art/icon.svg" id="2_ecfwj"]
+[ext_resource type="Texture2D" uid="uid://d0ayciaacqgg6" path="res://minigames/nodumbquestions/matpatcontrastnobg.png" id="2_vtu1h"]
+[ext_resource type="Texture2D" uid="uid://m21qnaccriwb" path="res://minigames/nodumbquestions/angeryryrnobgagain.png" id="3_eacq6"]
+[ext_resource type="Texture2D" uid="uid://bi8m2wb4xyr7u" path="res://assets/art/gamewindowfilled.png" id="3_vtu1h"]
+[ext_resource type="Texture2D" uid="uid://dcfjuhol6bdex" path="res://minigames/nodumbquestions/thoughtcloud.jpg" id="4_vtu1h"]
+[ext_resource type="PackedScene" uid="uid://c6dq6ig5teqjy" path="res://assets/sfx/audio_randomized_pitch.tscn" id="7_3gmo8"]
+[ext_resource type="AudioStream" uid="uid://boovfutu8ah5a" path="res://assets/sfx/voicelines/ErmActshually_Milktoast.wav" id="8_sbs8m"]
+[ext_resource type="AudioStream" uid="uid://dd7hjcpcgodhi" path="res://assets/sfx/voicelines/EyehaveAQuestin_Milktoast.wav" id="9_mjbwd"]
+[ext_resource type="AudioStream" uid="uid://dtma0tjcn04gp" path="res://assets/sfx/voicelines/Hmmm_Milktoast.wav" id="10_mb8ix"]
+[ext_resource type="AudioStream" uid="uid://df2ud0g0gt8wa" path="res://assets/sfx/voicelines/Lool_Milktoast.wav" id="11_02c3g"]
+[ext_resource type="AudioStream" uid="uid://b32ul8162a520" path="res://assets/sfx/voicelines/WhatsThis_Milktoast.wav" id="12_abao5"]
+[ext_resource type="AudioStream" uid="uid://c3dw5qe1hu3iw" path="res://assets/sfx/voicelines/Yay_Milktoast.wav" id="13_go4ty"]
+
+[sub_resource type="Animation" id="Animation_vtu1h"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.28099802, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_eacq6"]
+resource_name = "swish"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-0.28099802, -0.25, 0, 0.25, 0, 0.3351032, -0.16666667, -0.102683544, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hrth0"]
+_data = {
+&"RESET": SubResource("Animation_vtu1h"),
+&"swish": SubResource("Animation_eacq6")
+}
+
+[sub_resource type="Animation" id="Animation_ur5q2"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer3/Bubble3:offset_transform_position_ratio:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer3/Bubble3:offset_transform_position_ratio:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer2/Bubble2:offset_transform_position_ratio:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer2/Bubble2:offset_transform_position_ratio:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VBoxContainer/Bubble1:offset_transform_position_ratio:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("VBoxContainer/Bubble1:offset_transform_position_ratio:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_ecfwj"]
+resource_name = "booble"
+length = 4.0
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer3/Bubble3:offset_transform_position_ratio:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.11, -0.16666667, -0.018333334, 0, 0),
+"times": PackedFloat32Array(0, 4)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer3/Bubble3:offset_transform_position_ratio:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.315, -0.16666667, 0.052500002, 0, 0),
+"times": PackedFloat32Array(0, 4)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer2/Bubble2:offset_transform_position_ratio:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.14, -0.16666667, 0.023333333, 0, 0),
+"times": PackedFloat32Array(0, 4)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer2/Bubble2:offset_transform_position_ratio:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.195, -0.16666667, -0.0325, 0, 0),
+"times": PackedFloat32Array(0, 4)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VBoxContainer/Bubble1:offset_transform_position_ratio:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.23, -0.16666667, 0.038333334, 0, 0),
+"times": PackedFloat32Array(0, 4)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("VBoxContainer/Bubble1:offset_transform_position_ratio:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.245, -0.16666667, -0.040833335, 0, 0),
+"times": PackedFloat32Array(0, 4)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vtu1h"]
+_data = {
+&"RESET": SubResource("Animation_ur5q2"),
+&"booble": SubResource("Animation_ecfwj")
+}
+
+[node name="NoDumbQuestions" type="Control" unique_id=1976448223]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ur5q2")
+anim2 = Array[NodePath]([NodePath("HBoxContainer/VBoxContainer/QuestionRect"), NodePath("HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Bubble1"), NodePath("HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2/Bubble2"), NodePath("HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer3/Bubble3"), NodePath("HBoxContainer/VBoxContainer/TextureRect"), NodePath("HBoxContainer/VBoxContainer/TextureRect2"), NodePath("HBoxContainer/VBoxContainer/TextureRect3")])
+answers2 = Array[NodePath]([NodePath("HBoxContainer/VBoxContainer/TextureRect/Answer1"), NodePath("HBoxContainer/VBoxContainer/TextureRect2/Answer2"), NodePath("HBoxContainer/VBoxContainer/TextureRect3/Answer3")])
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1345502659]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=632286764]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1534131884]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 5.5
+alignment = 2
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/VBoxContainer" unique_id=1504667017]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.94
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=178230516]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.35
+
+[node name="TheGuy" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1476955282]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.87
+texture = ExtResource("2_vtu1h")
+expand_mode = 1
+flip_h = true
+flip_v = true
+
+[node name="AngrySparkles" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer/TheGuy" unique_id=896694553]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_bottom = 128.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_rotation = -0.28099802
+texture = ExtResource("3_eacq6")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer/VBoxContainer/HBoxContainer/TheGuy/AngrySparkles" unique_id=301841589]
+libraries/ = SubResource("AnimationLibrary_hrth0")
+autoplay = &"swish"
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1802049893]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.06
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=847541993]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=630226005]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.56
+
+[node name="Bubble1" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=73660149]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+texture = ExtResource("4_vtu1h")
+expand_mode = 1
+
+[node name="HSeparator2" type="HSeparator" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=752859238]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1492869966]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=207386598]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Bubble2" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1471186481]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+texture = ExtResource("4_vtu1h")
+expand_mode = 1
+flip_h = true
+
+[node name="HSeparator2" type="HSeparator" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=743752436]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1654485772]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1557913159]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.16
+
+[node name="Bubble3" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=254853342]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+texture = ExtResource("4_vtu1h")
+expand_mode = 1
+flip_h = true
+flip_v = true
+
+[node name="HSeparator2" type="HSeparator" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1186308378]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MoveBubbles" type="AnimationPlayer" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=39213711]
+libraries/ = SubResource("AnimationLibrary_vtu1h")
+autoplay = &"booble"
+
+[node name="HSeparator3" type="HSeparator" parent="HBoxContainer/VBoxContainer" unique_id=2004447925]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.54
+
+[node name="QuestionRect" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=859518394]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 13.66
+texture = ExtResource("2_ecfwj")
+expand_mode = 1
+
+[node name="Question" type="Label" parent="HBoxContainer/VBoxContainer/QuestionRect" unique_id=678713608]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(0.095, 0.1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "that guy when that guy enters the room be like"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+
+[node name="HSeparator4" type="HSeparator" parent="HBoxContainer/VBoxContainer" unique_id=2033117889]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.07
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=2134250359]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.03, 0)
+texture = ExtResource("3_vtu1h")
+expand_mode = 1
+
+[node name="LetterOnSide" type="Label" parent="HBoxContainer/VBoxContainer/TextureRect" unique_id=2031576702]
+self_modulate = Color(0.6, 0.6, 0.6, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.756
+anchor_top = 0.5
+anchor_right = 0.935
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 11.0
+offset_bottom = 16.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "U"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Answer1" type="Label" parent="HBoxContainer/VBoxContainer/TextureRect" unique_id=98552423]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Answer 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+resize_font_to_fit = true
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=1450435726]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_vtu1h")
+expand_mode = 1
+
+[node name="LetterOnSide" type="Label" parent="HBoxContainer/VBoxContainer/TextureRect2" unique_id=1966068950]
+self_modulate = Color(0.6, 0.6, 0.6, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.756
+anchor_top = 0.5
+anchor_right = 0.935
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 11.0
+offset_bottom = 16.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "J"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="KeyForAnswer" type="TextureRect" parent="HBoxContainer/VBoxContainer/TextureRect2" unique_id=1059001572]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -63.999977
+offset_bottom = 63.999977
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("2_ecfwj")
+expand_mode = 1
+
+[node name="Answer2" type="Label" parent="HBoxContainer/VBoxContainer/TextureRect2" unique_id=932275030]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Answer 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+resize_font_to_fit = true
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=810228256]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.03, 0)
+texture = ExtResource("3_vtu1h")
+expand_mode = 1
+
+[node name="LetterOnSide" type="Label" parent="HBoxContainer/VBoxContainer/TextureRect3" unique_id=1730695170]
+self_modulate = Color(0.6, 0.6, 0.6, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.756
+anchor_top = 0.5
+anchor_right = 0.935
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 11.0
+offset_bottom = 16.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "M"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="KeyForAnswer" type="TextureRect" parent="HBoxContainer/VBoxContainer/TextureRect3" unique_id=1880076914]
+visible = false
+layout_mode = 1
+offset_left = -1.61
+offset_top = 14.815
+offset_right = 126.39
+offset_bottom = 142.81496
+rotation = -0.29496065
+scale = Vector2(0.645, 0.645)
+texture = ExtResource("2_ecfwj")
+expand_mode = 1
+
+[node name="Answer3" type="Label" parent="HBoxContainer/VBoxContainer/TextureRect3" unique_id=1856167043]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Answer 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+resize_font_to_fit = true
+
+[node name="HSeparator2" type="HSeparator" parent="HBoxContainer/VBoxContainer" unique_id=1648607174]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VSeparator2" type="VSeparator" parent="HBoxContainer" unique_id=73977852]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AnswerInTime" type="Timer" parent="." unique_id=324086098]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[node name="ThinkingOfQuestion" type="Timer" parent="." unique_id=1391704835]
+wait_time = 27.0
+one_shot = true
+
+[node name="Sound" type="Node" parent="." unique_id=643471544]
+
+[node name="ErmActshually" parent="Sound" unique_id=1723613770 instance=ExtResource("7_3gmo8")]
+stream = ExtResource("8_sbs8m")
+volume_db = 3.171
+
+[node name="EyehaveAQuestin" parent="Sound" unique_id=1822260721 instance=ExtResource("7_3gmo8")]
+stream = ExtResource("9_mjbwd")
+volume_db = 2.537
+
+[node name="Hmmm" parent="Sound" unique_id=1576470597 instance=ExtResource("7_3gmo8")]
+stream = ExtResource("10_mb8ix")
+volume_db = 3.805
+
+[node name="Lool" parent="Sound" unique_id=479172575 instance=ExtResource("7_3gmo8")]
+stream = ExtResource("11_02c3g")
+volume_db = -1.269
+
+[node name="WhatsThis" parent="Sound" unique_id=1109397817 instance=ExtResource("7_3gmo8")]
+stream = ExtResource("12_abao5")
+volume_db = 1.268
+
+[node name="Yay" parent="Sound" unique_id=223433452 instance=ExtResource("7_3gmo8")]
+stream = ExtResource("13_go4ty")
+volume_db = 1.902
+
+[connection signal="timeout" from="AnswerInTime" to="." method="_on_answer_in_time_timeout"]
+[connection signal="timeout" from="ThinkingOfQuestion" to="." method="_on_thinking_of_question_timeout"]

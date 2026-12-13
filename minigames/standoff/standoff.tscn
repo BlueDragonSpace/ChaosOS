@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://dfhslv33fwii8"]
+
+[ext_resource type="Script" uid="uid://b4o0hwyr43fr3" path="res://minigames/standoff/standoff.gd" id="1_obrly"]
+[ext_resource type="Texture2D" uid="uid://crwbicb17lfs2" path="res://minigames/standoff/barni1-namib-desert-7559993_1920.jpg" id="2_0vqip"]
+[ext_resource type="Texture2D" uid="uid://hunug4ol4a0s" path="res://minigames/standoff/draw0.png" id="3_0vqip"]
+[ext_resource type="Texture2D" uid="uid://dilhbhy547g36" path="res://minigames/standoff/evilcowboy.png" id="3_17ji0"]
+[ext_resource type="Texture2D" uid="uid://go582o12nmgq" path="res://minigames/standoff/draw1.png" id="4_17ji0"]
+[ext_resource type="Texture2D" uid="uid://c4kc2yggjgp5k" path="res://minigames/standoff/draw2.png" id="5_ik8pt"]
+[ext_resource type="Texture2D" uid="uid://fsp12kjsvlcg" path="res://assets/art/awfulgun1.png" id="7_3u1sg"]
+[ext_resource type="Texture2D" uid="uid://bbe2kfw687k1m" path="res://minigames/standoff/whenhuzgetsshot.webp" id="7_k7h1a"]
+[ext_resource type="Texture2D" uid="uid://hsyk8wk5xbr2" path="res://minigames/standoff/cowboyhat.webp" id="8_17ji0"]
+[ext_resource type="Texture2D" uid="uid://xuugcgnxry5" path="res://assets/art/awfulgun2.png" id="8_nyvst"]
+[ext_resource type="Texture2D" uid="uid://cak553e1ae26q" path="res://minigames/standoff/alamygun.jpg" id="9_ik8pt"]
+[ext_resource type="Texture2D" uid="uid://xnb25sfbh1oy" path="res://assets/art/awfulgun3.png" id="9_t8jsw"]
+[ext_resource type="Texture2D" uid="uid://nmiyclbyfa0h" path="res://assets/art/awfulgun4.png" id="10_hfqbr"]
+[ext_resource type="PackedScene" uid="uid://c6dq6ig5teqjy" path="res://assets/sfx/audio_randomized_pitch.tscn" id="14_hfqbr"]
+[ext_resource type="AudioStream" uid="uid://c4y82t74k8ugt" path="res://assets/sfx/standoff/aaah1.ogg" id="15_w21ki"]
+[ext_resource type="AudioStream" uid="uid://ph08bsgayl22" path="res://assets/sfx/standoff/aaah2.ogg" id="16_1p8tc"]
+[ext_resource type="AudioStream" uid="uid://ciyruiyklln78" path="res://assets/sfx/standoff/short_scream.mp3" id="17_axwff"]
+[ext_resource type="AudioStream" uid="uid://cnt15odsknevu" path="res://assets/sfx/thxmaple/gun1.ogg" id="18_2ijl1"]
+[ext_resource type="AudioStream" uid="uid://dpobdayscb1gv" path="res://assets/sfx/thxmaple/gun2.ogg" id="19_i8nn8"]
+[ext_resource type="AudioStream" uid="uid://wnkcsc8koj04" path="res://assets/sfx/draw.ogg" id="20_w21ki"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_o4040"]
+frames = 3
+frame_0/texture = ExtResource("3_0vqip")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("4_17ji0")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("5_ik8pt")
+frame_2/duration = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o4040"]
+
+[sub_resource type="Animation" id="Animation_1p8tc"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Guns:offset_transform_position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_axwff"]
+resource_name = "sway"
+length = 5.0
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Guns:offset_transform_position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(43.565, -0.25, 0, 0.25, 0, 0, -0.16666667, 7.2608333, 0, 0),
+"times": PackedFloat32Array(0, 5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ijl1"]
+_data = {
+&"RESET": SubResource("Animation_1p8tc"),
+&"sway": SubResource("Animation_axwff")
+}
+
+[node name="Standoff" type="Control" unique_id=983113897]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_obrly")
+
+[node name="bg" type="TextureRect" parent="." unique_id=1655476376]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -62.5
+offset_right = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0vqip")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="Steam" type="TextureRect" parent="." unique_id=1070157213]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+texture = ExtResource("3_17ji0")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Smoke" type="TextureRect" parent="." unique_id=1008247396]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_o4040")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="YAYPIZZA" type="TextureRect" parent="." unique_id=401200332]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.2
+anchor_right = 0.8
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_k7h1a")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Cowboyhat" type="TextureRect" parent="YAYPIZZA" unique_id=2045403778]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.422
+anchor_right = 0.422
+offset_left = -39.658203
+offset_right = 39.658203
+offset_bottom = 50.30258
+grow_horizontal = 2
+rotation = -0.2617994
+texture = ExtResource("8_17ji0")
+expand_mode = 1
+
+[node name="Alamygun" type="TextureRect" parent="YAYPIZZA" unique_id=965815222]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.298
+anchor_right = 0.298
+offset_right = 170.3523
+offset_bottom = 60.588303
+rotation = -0.5235988
+scale = Vector2(-1, 1)
+texture = ExtResource("9_ik8pt")
+expand_mode = 1
+flip_h = true
+
+[node name="Guns" type="Control" parent="." unique_id=949754371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="Awfulgun1" type="TextureRect" parent="Guns" unique_id=1132967584]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_3u1sg")
+
+[node name="Awfulgun2" type="TextureRect" parent="Guns" unique_id=1182544166]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_nyvst")
+
+[node name="Awfulgun3" type="TextureRect" parent="Guns" unique_id=325295510]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_t8jsw")
+
+[node name="Awfulgun4" type="TextureRect" parent="Guns" unique_id=962443780]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_hfqbr")
+
+[node name="Burntpizza" type="Label" parent="." unique_id=1585850262]
+visible = false
+material = SubResource("ShaderMaterial_o4040")
+custom_minimum_size = Vector2(0.255, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 256
+text = "UR DED"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1717996279]
+libraries/ = SubResource("AnimationLibrary_2ijl1")
+autoplay = &"sway"
+
+[node name="ItsPizzaTime" type="Timer" parent="." unique_id=863122805]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="SustainPizzaVisible" type="Timer" parent="." unique_id=1385053573]
+wait_time = 0.5
+one_shot = true
+
+[node name="TimerDebug" type="Label" parent="." unique_id=749576324]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "99"
+
+[node name="Offgun" type="Timer" parent="." unique_id=33759842]
+wait_time = 0.1
+one_shot = true
+
+[node name="Sounds" type="Node" parent="." unique_id=1298024246]
+
+[node name="Ahh1" parent="Sounds" unique_id=1723613770 instance=ExtResource("14_hfqbr")]
+stream = ExtResource("15_w21ki")
+volume_db = -2.537
+
+[node name="Ahh2" parent="Sounds" unique_id=1541982128 instance=ExtResource("14_hfqbr")]
+stream = ExtResource("16_1p8tc")
+
+[node name="Ahh3" parent="Sounds" unique_id=326364952 instance=ExtResource("14_hfqbr")]
+stream = ExtResource("17_axwff")
+volume_db = -2.537
+pitch_scale = 0.92
+
+[node name="Gun1" parent="Sounds" unique_id=613648470 instance=ExtResource("14_hfqbr")]
+stream = ExtResource("18_2ijl1")
+max_polyphony = 20
+
+[node name="Gun2" parent="Sounds" unique_id=2010415298 instance=ExtResource("14_hfqbr")]
+stream = ExtResource("19_i8nn8")
+max_polyphony = 20
+
+[node name="DRAW" type="AudioStreamPlayer" parent="Sounds" unique_id=370397881]
+stream = ExtResource("20_w21ki")
+volume_db = 6.976
+bus = &"Sfx"
+
+[connection signal="timeout" from="ItsPizzaTime" to="." method="_on_its_pizza_time_timeout"]
+[connection signal="timeout" from="SustainPizzaVisible" to="." method="_on_sustain_pizza_visible_timeout"]
+[connection signal="timeout" from="Offgun" to="." method="_on_offgun_timeout"]

@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://8l6gd68be5i4"]
+
+[ext_resource type="Script" uid="uid://bd6oihbumdb8f" path="res://assets/art/thumbnail/thumbnail.gd" id="1_v6s4d"]
+[ext_resource type="Texture2D" uid="uid://b6rqmcf4uixsb" path="res://minigames/colors/plate.png" id="2_kjbot"]
+[ext_resource type="Texture2D" uid="uid://bailkckjj6fpd" path="res://minigames/platformer/cloudstart.png" id="3_stngc"]
+[ext_resource type="Texture2D" uid="uid://dks41xx0blbu" path="res://minigames/nodumbquestions/nerdcontastnobg.png" id="4_5c3qi"]
+[ext_resource type="Texture2D" uid="uid://fsp12kjsvlcg" path="res://assets/art/awfulgun1.png" id="5_tswmg"]
+[ext_resource type="Texture2D" uid="uid://cebi3bfkiqfyn" path="res://assets/art/yaypizza1.png" id="6_iw6e7"]
+[ext_resource type="Texture2D" uid="uid://cah2i6u3c2en6" path="res://minigames/numberadding/checkmark.png" id="7_jsmvo"]
+[ext_resource type="Texture2D" uid="uid://b7rj4ef3prldh" path="res://minigames/noPress/eye/eye16.png" id="8_13ufk"]
+[ext_resource type="PackedScene" uid="uid://d2fgv7rjcn5rk" path="res://minigames/antigravburd/burd.tscn" id="9_50tx3"]
+[ext_resource type="PackedScene" uid="uid://dft68686yvceq" path="res://minigames/jumprope/turkey.glb" id="10_1f6ld"]
+[ext_resource type="FontFile" uid="uid://be7vgq7qyb5fs" path="res://assets/fonts/Squirrel.ttf" id="11_6nudk"]
+[ext_resource type="FontFile" uid="uid://bc63yb4cpq4xm" path="res://assets/fonts/JinxedWizards#ChristinaAntoinetteNeofotistou.ttf" id="12_nu2it"]
+[ext_resource type="FontFile" uid="uid://cb5k5velyc15k" path="res://assets/fonts/Monaco.ttf" id="13_8e8ph"]
+[ext_resource type="Texture2D" uid="uid://d0yomuoe6ewrr" path="res://assets/art/screencrack1.png" id="14_iefnj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_v6s4d"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_kjbot"]
+sky_material = SubResource("ProceduralSkyMaterial_v6s4d")
+
+[sub_resource type="Environment" id="Environment_stngc"]
+background_mode = 2
+sky = SubResource("Sky_kjbot")
+
+[sub_resource type="Gradient" id="Gradient_bhjye"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.35164836, 0.71428573)
+colors = PackedColorArray(0.14901961, 0, 0.13725491, 1, 0.24705882, 0.07058824, 0.3019608, 1, 0.23137255, 0.015686275, 0.3019608, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_whk2h"]
+frequency = 0.0166
+offset = Vector3(0, 0, 288.08)
+fractal_type = 0
+domain_warp_type = 2
+metadata/_preview_in_3d_space_ = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ueai4"]
+noise = SubResource("FastNoiseLite_whk2h")
+color_ramp = SubResource("Gradient_bhjye")
+in_3d_space = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_vxtgn"]
+font = ExtResource("12_nu2it")
+font_size = 160
+font_color = Color(0.49019608, 0.22352941, 0.7490196, 1)
+outline_size = 16
+outline_color = Color(0.2627451, 0.13333334, 0.4509804, 1)
+shadow_size = 16
+shadow_color = Color(0.5647059, 0.3764706, 0.7490196, 1)
+shadow_offset = Vector2(20.08, 13.895)
+
+[node name="Thumbnail" type="Control" unique_id=1448146722]
+layout_mode = 3
+offset_right = 630.0
+offset_bottom = 500.0
+script = ExtResource("1_v6s4d")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1094388824]
+environment = SubResource("Environment_stngc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1872453679]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldMachineBg" type="TextureRect" parent="." unique_id=1288121778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -584.0
+offset_top = -280.0
+offset_right = 824.0
+offset_bottom = 402.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_ueai4")
+
+[node name="Plate" type="Sprite2D" parent="." unique_id=529874744]
+self_modulate = Color(0.7490196, 0.65882355, 0.3764706, 1)
+position = Vector2(535, 345)
+rotation = 0.35481054
+scale = Vector2(1.441442, 1.441442)
+texture = ExtResource("2_kjbot")
+
+[node name="Cloudstart" type="Sprite2D" parent="." unique_id=408205624]
+position = Vector2(420, 84.000015)
+rotation = 0.39304727
+scale = Vector2(2.415136, 2.415136)
+texture = ExtResource("3_stngc")
+
+[node name="Nerdcontastnobg" type="Sprite2D" parent="." unique_id=443897742]
+position = Vector2(237, 129.00002)
+rotation = -0.23837098
+scale = Vector2(0.1466715, 0.1466715)
+texture = ExtResource("4_5c3qi")
+flip_v = true
+
+[node name="Awfulgun1" type="Sprite2D" parent="." unique_id=147402719]
+position = Vector2(468, 396.00003)
+rotation = -1.8232105
+scale = Vector2(2.5705378, 2.5705378)
+texture = ExtResource("5_tswmg")
+flip_h = true
+flip_v = true
+
+[node name="Yaypizza1" type="Sprite2D" parent="." unique_id=236331393]
+position = Vector2(59, 129)
+rotation = -0.2727427
+scale = Vector2(1.70622, 1.70622)
+texture = ExtResource("6_iw6e7")
+
+[node name="Checkmark" type="Sprite2D" parent="." unique_id=1152539601]
+position = Vector2(116.99999, 462.00003)
+rotation = 0.2102173
+scale = Vector2(1.406756, 1.406756)
+texture = ExtResource("7_jsmvo")
+
+[node name="keyboardGameRepresentation" type="Label" parent="." unique_id=1548743340]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = 451.0
+offset_top = 50.0
+offset_right = 539.0
+offset_bottom = 178.0
+rotation = -0.38210747
+scale = Vector2(1.63298, 1.63298)
+theme_override_font_sizes/font_size = 128
+text = "H"
+
+[node name="Eye16" type="Sprite2D" parent="." unique_id=50707929]
+position = Vector2(284.00003, 435.99997)
+rotation = -0.2283457
+scale = Vector2(1.6818162, 1.6818162)
+texture = ExtResource("8_13ufk")
+
+[node name="bird" type="SubViewportContainer" parent="." unique_id=1414655507]
+layout_mode = 0
+offset_left = 146.0
+offset_top = -148.0
+offset_right = 658.0
+offset_bottom = 364.0
+rotation = 0.16705912
+scale = Vector2(1.2128791, 1.2128791)
+
+[node name="SubViewport" type="SubViewport" parent="bird" unique_id=1936710742]
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Burd" parent="bird/SubViewport" unique_id=646329127 instance=ExtResource("9_50tx3")]
+
+[node name="Camera3D" type="Camera3D" parent="bird/SubViewport" unique_id=475262132]
+transform = Transform3D(-0.37295318, -0.37957728, 0.8466564, 0, 0.9124926, 0.4090933, -0.9278502, 0.15257263, -0.34031698, 3.6532001, 1.5476499, -1.594421)
+
+[node name="chicken" type="SubViewportContainer" parent="." unique_id=1628102120]
+layout_mode = 0
+offset_left = -19.0
+offset_top = -71.0
+offset_right = 493.0
+offset_bottom = 441.0
+rotation = 0.094325274
+scale = Vector2(2.109433, 2.109433)
+
+[node name="SubViewport" type="SubViewport" parent="chicken" unique_id=169688129]
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="chicken/SubViewport" unique_id=1015601994]
+transform = Transform3D(-0.37295318, -0.37957728, 0.8466564, 0, 0.9124926, 0.4090933, -0.9278502, 0.15257263, -0.34031698, 3.6532001, 10.18125, -1.594421)
+
+[node name="turkey2" parent="chicken/SubViewport" unique_id=1333876322 instance=ExtResource("10_1f6ld")]
+transform = Transform3D(0.24696521, 0, -0.96902436, 0, 1, 0, 0.96902436, 0, 0.24696521, 0, 8.6336, 0)
+
+[node name="Burd" parent="." unique_id=313689227 instance=ExtResource("9_50tx3")]
+
+[node name="Title" type="Label" parent="." unique_id=1927639384]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_6nudk")
+theme_override_font_sizes/font_size = 128
+text = "ChaosOS"
+label_settings = SubResource("LabelSettings_vxtgn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cookie" type="Label" parent="Title" unique_id=515527995]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -374.0
+offset_top = -211.0
+offset_right = -374.0
+offset_bottom = -210.99997
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.2408551
+scale = Vector2(1.8649528, 1.8649528)
+offset_transform_enabled = true
+theme_override_constants/line_spacing = -1
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("13_8e8ph")
+theme_override_font_sizes/font_size = 2
+text = "                                                                                                    
+                                                                                                    
+                                                                                                    
+                                           #######**  ##                                            
+                                      #*#########################                                   
+                               ######################################                               
+                            ################*###########################*                           
+                         #######################*##**#########################                      
+                      ###################%#*************#*##*#****#############*                    
+                   ###########*###%%#*##%#**************######**#*###############*                  
+                  ##############*###%%#%%%%%####******###****+*******#*####***#####*                
+                *###########**#*****#%%%%##%####%%%%%##*+##*#********##**#****#######               
+              ####*###****####********#%%%%%%####%%%#****+###*#******#********#########             
+            #########*#*#**####********#%%%%%%%%%%%%%#****###******************#########            
+           ############*#####**+*******#**#%%%%%%%%%#*++***+##******************#########           
+          ########*##*##*####******************#*****++++****#*#********************#######         
+         *%#####***########*#******#*****+************+++*******#*#***********##***#########        
+         #######**#########***************##*********++++++++***#####***************########        
+        ###########************+++********+#%#*****++++++++++++****%##*****#*******#*########       
+       ##############***********+***+*#*+*#%%%%%#++++++++=+++++**##%%%#**#####%#****####%%%#%*      
+      ########*##**##************++*###%%%%%%%%#%#+=======++++****##*#*#######%%****#*#########     
+      #############**********+++*++#%%#%%#%%#%#%%%#*====+=++++++++**#%########%%#**##*##########    
+     ##%##########********++***+++*%%%######%#%%%%%%*=====+++=++++*####*##**##%%#***#%##########    
+    #############********++++++++*%%%%############%%%#*+======+++++#%#######%%%%%*****##########    
+    #%###########*******+**++++++*%%%%%####%%%%%%%%%%##====++=++=++*%%%%%%%%%%%%%#***###*#######*   
+    ###########*********++++++++*%%%%%%##%%%%%%%%%%%%%#+==+++++++**+%%%%%%###%%%########*########   
+    ###########******+++++++++++#%%%%%%##%%%%%%%%%%%%%*+++++++++*+++**+++++++*******+**#*#########  
+    ##%%%#*#%%%%#*##*+++*+++++++*%%%%%%%%%%%%%%%%%%#*+=++++*%#+++*##++++++++++++*******###########  
+    ######***#**###*****#+++++++++*%%%%%%%%%%%%%%#+====++++*+==++##++++++++++++*++*********#######  
+    ##########*#*****+++*+++=+==+=+++*%%%%%%%%%*=========++=++++=*++++++++++++***+***###***#######  
+    ############*********++++=++===+++++**###*++=======+=======+++++++++++************############  
+    #%##########******#****+++=======+++++++++++++=====++====+++++++++++++****#***###**#########%#  
+    *###########*#***#++++*++++++==+=+=++=++=+=+++++========+++++++*+=++++**%#%%#*###############   
+     #%##########*******+*+++++++++++++**+**++++++======+=====+++**++++++**###%%*##############%#   
+     ###########*********+++++++###*++=+++**++++++++++++++==+++=++#*+*#######%%%#*##*########%%%    
+     #########************+++++#%%####*++++***+++++++++++++=+++++++*%##*##%%%%%%*****##*#####%%#    
+     #########****************#%%%%%%%#*++*#****+++++*++++++++++++#%%%%%%%%%#**%*****##########     
+      %#########*******#******#%%%%#+++++++#%%**+++**+***********#%%%%%%%#***####%#*##########%     
+       ######******************#%#++++*#######*++*****##*********##*****###**##******#########      
+        #####*#*******************+*#####%########***#%#######**#*******##**#********#######%       
+        #########*#*********###%%%%%%%%%%%%%%%%%##**#%%######%%#*********##****#############        
+          %%###%#########*##%%%%%%%%%%%%%%%%%%@#****%%%%#########*********#*############%%%%        
+           %%%%%%#########*#%%%%%%%%%%@%%%%%%%#*****%%%%%%%%%#%##************##########%%%          
+            %%#######%#%###**##%%%%%%#***#%%%#******%%%%%%%%%%%%%#*************######%%%#           
+              #%%#######################**##%*******%%%%%%%%%%%%%#***********########%%%            
+                %#%##################****####********#%%@%%%%%%##*******############%%%             
+                 %%%%%#############***######*#*##***********#%#*******#########%%#%%%               
+                   %%##############***####*##########*###***#%#******##########%%%%                 
+                      %%%%##########################****#****##**#*######%%%##%%%                   
+                        %%%%#################################%############%%%%%                     
+                           %%###########################################%%%%                        
+                              %%%%%%###%##########################%#%%%%%                           
+                                  %%%%%%%%%#%%###%######%%#%%%%%%#%%%                               
+                                         %%%%%%%%%%%%%%%%%%%%%                                      
+                                                                                                    
+                                                                                                    
+                                                                                                    "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Title" unique_id=263394239]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_iefnj")
